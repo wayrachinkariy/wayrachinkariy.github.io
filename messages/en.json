@@ -8,13 +8,13 @@
     "projects": "Projects"
   },
   "hero": {
-    "kicker": "Personal portfolio · Literature · Education · Data",
+    "kicker": "Personal portfolio · Literature · Education",
     "title": "Stories that connect.",
-    "highlight": "Data that transforms.",
-    "description": "I am a writer, intercultural educator, and data professional. I bring creativity, education, and technology together to build bridges between people, ideas, and cultures.",
+    "highlight": "Stories that enchant.",
+    "description": "I am a writer, intercultural educator, and speaker. I bring creativity, literature, and education together to build bridges between people, ideas, and cultures.",
     "ctaBooks": "Explore my books",
     "ctaAbout": "About me",
-    "languages": "Available in Portuguese, Spanish, English, and Quechua",
+    "languages": "Available in English, Spanish, Portuguese, and Quechua",
     "visualLabel": "Interdisciplinary thinking",
     "cardLabel": "Working across disciplines"
   },

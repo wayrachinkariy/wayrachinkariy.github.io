@@ -8,13 +8,13 @@
     "projects": "Proyectos"
   },
   "hero": {
-    "kicker": "Portafolio personal · Literatura · Educación · Datos",
+    "kicker": "Portafolio personal · Literatura · Educación",
     "title": "Historias que conectan.",
-    "highlight": "Datos que transforman.",
-    "description": "Soy escritora, educadora intercultural y profesional del área de datos. Uno creatividad, educación y tecnología para crear puentes entre personas, ideas y culturas.",
+    "highlight": "Historias que encantan.",
+    "description": "Soy escritora, educadora intercultural y conferencista. Uno creatividad, literatura y educación para crear puentes entre personas, ideas y culturas.",
     "ctaBooks": "Descubre mis libros",
     "ctaAbout": "Sobre mí",
-    "languages": "Disponible en portugués, español, inglés y quechua",
+    "languages": "Disponible en español, quechua, inglés y portugués",
     "visualLabel": "Pensamiento interdisciplinario",
     "cardLabel": "Trabajo en distintas áreas"
   },

@@ -17,11 +17,11 @@ export default async function HomePage({
   const t = await getTranslations();
   return <main>
     <header className="container flex items-center justify-between py-6 border-b border-[#dcded4]">
-      <Link href="/" className="leading-none"><span className="studio-mark text-2xl">STUDIO<span className="text-[#b76d50]">/</span></span><span className="block sans text-[9px] tracking-[.22em] text-stone-500 mt-1">NOME SOBRENOME</span></Link>
+      <Link href="/" className="leading-none"><span className="studio-mark text-2xl">PORTAL<span className="text-[#b76d50]">/</span></span><span className="block sans text-[9px] tracking-[.22em] text-stone-500 mt-1">WAYRA CHINKARIY</span></Link>
       <nav className="hidden lg:flex items-center gap-7 sans text-[11px] uppercase tracking-[.12em] text-stone-600">
         <a href="#sobre">{t("nav.about")}</a><a href="#livros">{t("nav.books")}</a><a href="#palestras">{t("nav.talks")}</a><a href="#projetos">{t("nav.projects")}</a><a href="#dados">{t("nav.data")}</a>
       </nav>
-      <div className="flex items-center gap-4"><LocaleSwitcher /><a href="#contato" className="sans text-[11px] uppercase tracking-[.12em] border-b border-[#244b38] pb-1">{t("nav.contact")} ↗</a></div>
+      <div className="flex items-center gap-4"><LocaleSwitcher /><a href="mailto:wayrachinkariy@gmail.com" className="sans text-[11px] uppercase tracking-[.12em] border-b border-[#244b38] pb-1">{t("nav.contact")} ↗</a></div>
     </header>
 
     <section className="container grid lg:grid-cols-[1.12fr_.88fr] gap-12 items-center py-20 md:py-28">
@@ -59,6 +59,6 @@ export default async function HomePage({
 
     {/* <section id="dados" className="bg-[#eae8dd] py-20"><div className="container grid md:grid-cols-[.8fr_1.2fr] gap-12"><div><p className="eyebrow">{t("data.eyebrow")}</p><h2 className="section-title mt-4">{t("data.title")}</h2><p className="mt-5 sans text-sm leading-7 text-stone-600">{t("data.body")}</p></div><div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-[#d4d8ce] border border-[#d4d8ce]">{skills.map(skill=><div key={skill} className="bg-[#f5f3ec] p-5"><Database size={16} className="mb-7 text-[#244b38]"/><span className="sans text-sm font-semibold">{skill}</span></div>)}</div></div></section> */}
 
-    <footer id="contato" className="bg-[#172d23] text-[#f5f3ec] py-16"><div className="container flex flex-col md:flex-row justify-between gap-8"><div><p className="eyebrow !text-[#d5a58e]">{t("contact.eyebrow")}</p><h2 className="mt-4 text-4xl md:text-6xl leading-[.95] tracking-[-.05em]">{t("contact.title")}</h2><p className="mt-5 sans text-sm text-white/60">{t("contact.body")}</p></div><a href="mailto:seuemail@exemplo.com" className="self-start border border-white/35 px-6 py-3 sans text-xs uppercase tracking-[.12em] hover:bg-white hover:text-[#172d23] transition"><Mail className="inline mr-2" size={15}/>{t("contact.cta")} ↗</a></div><div className="container mt-16 border-t border-white/20 pt-6 flex justify-between sans text-[10px] uppercase tracking-[.12em] text-white/45"><span>STUDIO / NOME SOBRENOME</span><span>© {new Date().getFullYear()} · {t("footer.rights")}</span></div></footer>
+    <footer id="contato" className="bg-[#172d23] text-[#f5f3ec] py-16"><div className="container flex flex-col md:flex-row justify-between gap-8"><div><p className="eyebrow !text-[#d5a58e]">{t("contact.eyebrow")}</p><h2 className="mt-4 text-4xl md:text-6xl leading-[.95] tracking-[-.05em]">{t("contact.title")}</h2><p className="mt-5 sans text-sm text-white/60">{t("contact.body")}</p></div><a href="mailto:wayrachinkariy@gmail.com" className="self-start border border-white/35 px-6 py-3 sans text-xs uppercase tracking-[.12em] hover:bg-white hover:text-[#172d23] transition"><Mail className="inline mr-2" size={15}/>{t("contact.cta")} ↗</a></div><div className="container mt-16 border-t border-white/20 pt-6 flex justify-between sans text-[10px] uppercase tracking-[.12em] text-white/45"><span>PORTAL / WAYRA CHINKARIY</span><span>© {new Date().getFullYear()} · {t("footer.rights")}</span></div></footer>
   </main>;
 }
