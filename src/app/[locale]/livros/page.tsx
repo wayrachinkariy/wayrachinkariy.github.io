@@ -4,6 +4,8 @@
 import { useMemo, useState } from "react";
 import { books } from "@/data/portfolio";
 import { Link } from "@/i18n/navigation";
+import NextImage from "next/image";
+import { mediaPath } from "@/lib/paths";
 
 type FilterConfig = {
   label: string;
@@ -107,12 +109,42 @@ export default function BooksPage() {
             href={`/livros/${b.slug}`}
             className="card"
           >
-            <div className="aspect-[4/3] bg-[#e8eee7] flex items-center justify-center">
-              <div className="w-32 h-44 bg-[#174d3b] text-white p-4 flex flex-col justify-between shadow-xl">
-                <span>✳</span>
-                <b className="text-xl">{b.title}</b>
-                <small>{b.author}</small>
-              </div>
+            <div className="relative h-80 bg-[#e8eee7] flex items-center justify-center">
+              {b.cover ? (
+                <>
+                  {/* Fundo desfocado */}
+                  <NextImage
+                    src={mediaPath(b.cover)}
+                    alt=""
+                    fill
+                    className="object-cover scale-125 blur-2xl opacity-70"
+                    unoptimized
+                  />
+      
+                  <div className="absolute inset-0 bg-[#e8eee7]/50" />
+      
+                  {/* Capa */}
+                  <div className="relative aspect-[1414/2000] h-4/5 shadow-2xl">
+                    <NextImage
+                      src={mediaPath(b.cover)}
+                      alt={`Capa do livro ${b.title}`}
+                      fill
+                      sizes="(max-width: 768px) 66vw, 33vw"
+                      className="object-cover"
+                      unoptimized
+                    />
+                  </div>
+                </>
+              ) : (
+                /* Capa alternativa sem imagem */
+                <div className="aspect-[3/4] h-4/5 bg-[#174d3b] text-white p-4 flex flex-col justify-between shadow-xl">
+                  <span>✳</span>
+                  <b className="text-xl">{b.title}</b>
+                  <small>{b.author}</small>
+                </div>
+              )}
+            
+              
             </div>
 
             <div className="p-5">

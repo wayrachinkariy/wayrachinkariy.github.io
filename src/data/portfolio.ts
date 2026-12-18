@@ -1,10 +1,11 @@
-export type Book = {slug:string;title:string;author:string;genre:string;age:string;themes:string[];shortDescription:string;description:string;year:number;pages:number;language:string;publisher:string;isbn:string;buyLinks:{label:string;url:string}[]};
+export type Book = {slug:string;title:string;author:string;genre:string;cover:string;age:string;themes:string[];shortDescription:string;description:string;year:number;pages:number;language:string;publisher:string;isbn:string;buyLinks:{label:string;url:string}[]};
 export const books: Book[] = [
  {
     slug:"sociedades-rotas",
     title:"Sociedades Rotas",
     author:"Wayra Chinkariy",
     genre:"Distopia",
+    cover:"/media/books/sociedades-rotas/01.png",
     age:"15+",
     themes:["família","infância","amadurecimento"],
     shortDescription:"Uma história sobre infância, vínculos e as marcas que permanecem.",
@@ -16,9 +17,25 @@ export const books: Book[] = [
     isbn:"A preencher",
     buyLinks:[{label:"Comprar",url:"#"}],
 },
- {slug:"historias-do-campo",title:"Una Desconocida Conocida",author:"Wayra Chinkariy",genre:"Ficção Cristã",age:"15+",themes:["natureza","família","valores"],shortDescription:"Narrativas delicadas que aproximam crianças da natureza e da imaginação.",description:"Insira aqui a sinopse completa do livro infantil.",year:2026,pages:32,language:"Português",publisher:"Editora / independente",isbn:"A preencher",buyLinks:[{label:"Comprar",url:"#"}]},
- {slug:"ficcao-crista",title:"Dejó las 99 y también a mí",author:"Wayra Chinkariy",genre:"Ficção cristã",age:"Adulto",themes:["fé","esperança","relacionamentos"],shortDescription:"Uma narrativa de fé, escolhas e transformação.",description:"Insira aqui a sinopse completa da obra.",year:2026,pages:240,language:"Português",publisher:"Editora / independente",isbn:"A preencher",buyLinks:[{label:"Comprar",url:"#"}]},
- {slug:"el-peso-de-la-consciencia",title:"El peso de la consciencia",author:"Wayra Chinkariy",genre:"Livro infantil ilustrado",age:"Infantil",themes:["fé","esperança","relacionamentos"],shortDescription:"Uma narrativa de fé, escolhas e transformação.",description:"Insira aqui a sinopse completa da obra.",year:2026,pages:240,language:"Português",publisher:"Editora / independente",isbn:"A preencher",buyLinks:[{label:"Comprar",url:"#"}]}
+ {
+    slug:"una-desconocida-conocida",
+    title:"Una Desconocida Conocida",
+    author:"Wayra Chinkariy",
+    genre:"Ficção Cristã",
+    cover:"/media/books/una-desconocida-conocida/01.png",
+    age:"15+",
+    themes:["natureza","família","valores"],
+    shortDescription:"Narrativas delicadas que aproximam crianças da natureza e da imaginação.",
+    description:"Insira aqui a sinopse completa do livro infantil.",
+    year:2026,
+    pages:32,
+    language:"Português"
+    ,publisher:"Editora / independente",
+    isbn:"A preencher",
+    buyLinks:[{label:"Comprar",url:"#"}]
+},
+ {slug:"ficcao-crista",title:"Dejó las 99 y también a mí",author:"Wayra Chinkariy",genre:"Ficção cristã",cover:"",age:"Adulto",themes:["fé","esperança","relacionamentos"],shortDescription:"Uma narrativa de fé, escolhas e transformação.",description:"Insira aqui a sinopse completa da obra.",year:2026,pages:240,language:"Português",publisher:"Editora / independente",isbn:"A preencher",buyLinks:[{label:"Comprar",url:"#"}]},
+ {slug:"el-peso-de-la-consciencia",title:"El peso de la consciencia",author:"Wayra Chinkariy",genre:"Livro infantil ilustrado",cover:"",age:"Infantil",themes:["fé","esperança","relacionamentos"],shortDescription:"Uma narrativa de fé, escolhas e transformação.",description:"Insira aqui a sinopse completa da obra.",year:2026,pages:240,language:"Português",publisher:"Editora / independente",isbn:"A preencher",buyLinks:[{label:"Comprar",url:"#"}]}
 ];
 export const talks = [
  {
