@@ -3,12 +3,11 @@
     "about": "About",
     "books": "Books",
     "talks": "Speaking",
-    "data": "Data & technology",
     "contact": "Contact",
     "projects": "Projects"
   },
   "hero": {
-    "kicker": "Personal portfolio · Literature · Education",
+    "kicker": "Portfolio · Literature · Education · Personal development",
     "title": "Stories that connect.",
     "highlight": "Stories that enchant.",
     "description": "I am a writer, intercultural educator, and speaker. I bring creativity, literature, and education together to build bridges between people, ideas, and cultures.",

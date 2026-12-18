@@ -19,7 +19,7 @@ export default async function HomePage({
     <header className="container flex items-center justify-between py-6 border-b border-[#dcded4]">
       <Link href="/" className="leading-none"><span className="studio-mark text-2xl">PORTAL<span className="text-[#b76d50]">/</span></span><span className="block sans text-[9px] tracking-[.22em] text-stone-500 mt-1">WAYRA CHINKARIY</span></Link>
       <nav className="hidden lg:flex items-center gap-7 sans text-[11px] uppercase tracking-[.12em] text-stone-600">
-        <a href="#sobre">{t("nav.about")}</a><a href="#livros">{t("nav.books")}</a><a href="#palestras">{t("nav.talks")}</a><a href="#projetos">{t("nav.projects")}</a><a href="#dados">{t("nav.data")}</a>
+        <a href="#sobre">{t("nav.about")}</a><a href="#livros">{t("nav.books")}</a><a href="#palestras">{t("nav.talks")}</a><a href="#projetos">{t("nav.projects")}</a>
       </nav>
       <div className="flex items-center gap-4"><LocaleSwitcher /><a href="mailto:wayrachinkariy@gmail.com" className="sans text-[11px] uppercase tracking-[.12em] border-b border-[#244b38] pb-1">{t("nav.contact")} ↗</a></div>
     </header>
