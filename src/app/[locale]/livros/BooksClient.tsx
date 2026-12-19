@@ -15,7 +15,7 @@ type FilterConfig = {
 
 interface Props {
   books: Book[];
-  translations: Object;
+  translations: object;
 }
 
 export default function BooksClient({ books, translations }: Props) {

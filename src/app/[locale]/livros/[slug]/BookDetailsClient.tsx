@@ -8,7 +8,7 @@ import { mediaPath } from "@/lib/paths";
 
 interface Props {
   books: Book[];
-  translations: Object;
+  translations: object;
   slug: string
 }
 
