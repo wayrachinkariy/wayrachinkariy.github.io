@@ -38,9 +38,3 @@ export const talks = [
     format:"Presencial ou online",
     topics:["literatura infantil","leitura","desenvolvimento"]}
 ];
-export const skills = ["Python","SQL","PostgreSQL","Power BI","Databricks","Apache Spark","dbt","Apache Airflow","Azure","AWS","ETL / ELT","Git & Docker"];
-
-export const dataProjects = [
- {slug:"pipeline-analytics",title:"Pipeline de dados analítico",category:"Data engineering",summary:"Projeto demonstrativo de ingestão, tratamento e disponibilização de dados para análise. Substitua por um estudo de caso real com problema, arquitetura, decisões técnicas e resultados.",stack:["Python","SQL","PostgreSQL","Airflow"],status:"Case study · Em construção"},
- {slug:"lakehouse-platform",title:"Arquitetura Lakehouse",category:"Modern data platform",summary:"Demonstração de uma arquitetura de dados em camadas para organizar dados brutos, transformados e prontos para consumo analítico.",stack:["Databricks","PySpark","Delta Lake","dbt"],status:"Case study · Em construção"}
-];

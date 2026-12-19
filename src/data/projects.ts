@@ -1,3 +1,12 @@
+export type Project = {
+    slug:string;
+    title:string;
+    category:string;
+    summary:string;
+    stack:string[];
+    status:string;
+};
+
 export const projects = [
  {
     slug:"programa-nacional-cuna-mas",

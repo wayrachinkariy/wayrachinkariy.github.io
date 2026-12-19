@@ -2,7 +2,7 @@ import {getTranslations} from "next-intl/server";
 import {Link} from "@/i18n/navigation";
 import {ArrowUpRight, BookOpen, Mic2, Globe2, Mail, ArrowRight} from "lucide-react";
 import {talks} from "@/data/talks";
-import {projects} from "@/data/projects";
+import {Project} from "@/data/projects";
 import {LocaleSwitcher} from "@/components/locale-switcher";
 import { setRequestLocale } from "next-intl/server";
 import NextImage from "next/image";
@@ -135,7 +135,7 @@ export default async function HomePage({
         {/* <span className="sans text-[10px] uppercase tracking-[.14em] text-stone-500">Selected case studies</span> */}
       </div>
       <div className="mt-10 grid md:grid-cols-2 gap-5">
-        {(t.raw("projectDetails") as any[]).map((p,i)=>
+        {(t.raw("projectDetails") as Project[]).map((p,i)=>
         <article key={p.slug} className="card p-7 md:p-9">
           <div className="flex justify-between items-center">
             <span className="eyebrow !text-[.6rem]">{p.category}</span>
