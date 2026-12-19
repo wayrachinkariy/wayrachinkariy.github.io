@@ -1,10 +1,25 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import BookDetailsClient from "./BookDetailsClient";
-import { books } from "@/data/books";
+import { Book } from "@/data/books";
+import pt from "../../../../../messages/pt.json";
+import es from "../../../../../messages/es.json";
+import en from "../../../../../messages/en.json";
+import qu from "../../../../../messages/qu.json";
 
-export function generateStaticParams() {  
+const messages = { pt, es, en, qu };
 
-  return books.map((book) => ({
+export function generateStaticParams({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  const localeMessages = messages[params.locale as keyof typeof messages];
+
+  console.log(localeMessages.bookDetails.map((book: Book) => ({
+    slug: book.slug,
+  })));
+
+  return localeMessages.bookDetails.map((book: Book) => ({
     slug: book.slug,
   }));
 }
