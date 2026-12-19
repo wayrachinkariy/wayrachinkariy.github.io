@@ -1,11 +1,13 @@
 import {getTranslations} from "next-intl/server";
 import {Link} from "@/i18n/navigation";
-import {ArrowUpRight, BookOpen, Mic2, Database, Globe2, Mail, ArrowRight, Layers3} from "lucide-react";
-import {books, talks, skills, dataProjects} from "@/data/portfolio";
+import {ArrowUpRight, BookOpen, Mic2, Globe2, Mail, ArrowRight} from "lucide-react";
+import {talks} from "@/data/talks";
+import {projects} from "@/data/projects";
 import {LocaleSwitcher} from "@/components/locale-switcher";
 import { setRequestLocale } from "next-intl/server";
 import NextImage from "next/image";
 import { mediaPath } from "@/lib/paths";
+import { Book } from "@/data/books";
 
 export default async function HomePage({
   params,
@@ -17,6 +19,9 @@ export default async function HomePage({
   setRequestLocale(locale);
   
   const t = await getTranslations();
+
+  const books = t.raw("bookDetails") as Book[];
+
   return <main>
     <header className="container flex items-center justify-between py-6 border-b border-[#dcded4]">
       <Link href="/" className="leading-none"><span className="studio-mark text-2xl">WAYRA CHINKARIY</span><span className="block sans text-[9px] tracking-[.22em] text-stone-500 mt-1">Dios sea alabado.</span></Link>
@@ -43,7 +48,24 @@ export default async function HomePage({
       </div>
     </section>
 
-    <section id="sobre" className="bg-[#eae8dd] py-20 md:py-24"><div className="container grid md:grid-cols-[.65fr_1.35fr] gap-12"><div><p className="eyebrow">{t("about.eyebrow")}</p><h2 className="section-title mt-5">{t("about.title")}</h2></div><div><p className="text-2xl md:text-3xl leading-[1.35]">{t("about.body")}</p><p className="mt-7 sans text-sm leading-7 text-[#687168] max-w-2xl">{t("about.detail")}</p><div className="mt-8 flex flex-wrap gap-2"><span className="pill">Educação intercultural</span><span className="pill">Literatura</span><span className="pill">Data & Analytics</span><span className="pill">Palestras</span></div></div></div></section>
+
+    <section id="sobre" className="bg-[#eae8dd] py-20 md:py-24">
+      <div className="container grid md:grid-cols-[.65fr_1.35fr] gap-12">
+        <div>
+          <p className="eyebrow">{t("about.eyebrow")}</p>
+          <h2 className="section-title mt-5">{t("about.title")}</h2>
+        </div>
+        <div>
+          <p className="text-2xl md:text-3xl leading-[1.35]">{t("about.body")}</p>
+          <p className="mt-7 sans text-sm leading-7 text-[#687168] max-w-2xl">{t("about.detail")}</p>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {(t.raw("about.skills")).map((skill:string) => (
+              <span key={skill} className="pill">{skill}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="livros" className="container py-20 md:py-24">
       <div className="flex flex-wrap justify-between gap-5 items-end"><div><p className="eyebrow">{t("books.eyebrow")}</p><h2 className="section-title mt-4">{t("books.title")}</h2><p className="mt-4 sans text-sm text-stone-500">{t("books.subtitle")}</p></div><Link href="/livros" className="sans text-xs uppercase tracking-[.12em] text-[#244b38] border-b border-[#244b38] pb-2">{t("common.viewAll")} <ArrowRight className="inline" size={14}/></Link></div>
@@ -103,7 +125,34 @@ export default async function HomePage({
       <div className="mt-10 grid md:grid-cols-3 gap-0 border-t border-white/25">{talks.slice(0,3).map((talk,i)=><Link key={talk.slug} href={`/palestras/${talk.slug}`} className="py-7 md:px-6 first:pl-0 border-b md:border-b-0 md:border-r border-white/25 last:border-0 hover:bg-white/5 transition"><div className="flex justify-between sans text-[10px] text-white/55"><span>0{i+1} / {talk.audience}</span><Mic2 size={17} className="text-[#e5c0ad]"/></div><h3 className="mt-12 text-2xl leading-tight">{talk.title}</h3><p className="mt-4 sans text-xs leading-6 text-white/65">{talk.summary}</p></Link>)}</div>
     </div></section>
 
-    <section id="projetos" className="container py-20 md:py-24"><div className="flex flex-wrap justify-between items-end gap-5"><div><p className="eyebrow">{t("projects.eyebrow")}</p><h2 className="section-title mt-4">{t("projects.title")}</h2><p className="mt-4 sans text-sm text-stone-500">{t("projects.subtitle")}</p></div><span className="sans text-[10px] uppercase tracking-[.14em] text-stone-500">Selected case studies</span></div><div className="mt-10 grid md:grid-cols-2 gap-5">{dataProjects.map((p,i)=><article key={p.slug} className="card p-7 md:p-9"><div className="flex justify-between items-center"><span className="eyebrow !text-[.6rem]">{p.category}</span><span className="sans text-xs text-stone-400">0{i+1}</span></div><Layers3 className="mt-10 text-[#244b38]" size={24}/><h3 className="mt-5 text-3xl">{p.title}</h3><p className="mt-3 sans text-sm leading-7 text-stone-600">{p.summary}</p><div className="mt-6 flex flex-wrap gap-2">{p.stack.map(s=><span className="pill" key={s}>{s}</span>)}</div><p className="mt-8 sans text-[10px] uppercase tracking-[.13em] text-[#244b38]">{p.status}</p></article>)}</div></section>
+    <section id="projetos" className="container py-20 md:py-24">
+      <div className="flex flex-wrap justify-between items-end gap-5">
+        <div>
+          <p className="eyebrow">{t("projects.eyebrow")}</p>
+          <h2 className="section-title mt-4">{t("projects.title")}</h2>
+          <p className="mt-4 sans text-sm text-stone-500">{t("projects.subtitle")}</p>
+        </div>
+        {/* <span className="sans text-[10px] uppercase tracking-[.14em] text-stone-500">Selected case studies</span> */}
+      </div>
+      <div className="mt-10 grid md:grid-cols-2 gap-5">
+        {(t.raw("projectDetails") as any[]).map((p,i)=>
+        <article key={p.slug} className="card p-7 md:p-9">
+          <div className="flex justify-between items-center">
+            <span className="eyebrow !text-[.6rem]">{p.category}</span>
+            <span className="sans text-xs text-stone-400">0{i+1}</span>
+          </div>
+          <h3 className="mt-5 text-3xl">{p.title}</h3>
+          <p className="mt-3 sans text-sm leading-7 text-stone-600">{p.summary}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {p.stack.map((s:string)=>
+            <span className="pill" key={s}>{s}</span>)
+            }
+          </div>
+          <p className="mt-8 sans text-[10px] uppercase tracking-[.13em] text-[#244b38]">{p.status}</p>
+        </article>)
+        }
+      </div>
+    </section>
 
     {/* <section id="dados" className="bg-[#eae8dd] py-20"><div className="container grid md:grid-cols-[.8fr_1.2fr] gap-12"><div><p className="eyebrow">{t("data.eyebrow")}</p><h2 className="section-title mt-4">{t("data.title")}</h2><p className="mt-5 sans text-sm leading-7 text-stone-600">{t("data.body")}</p></div><div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-[#d4d8ce] border border-[#d4d8ce]">{skills.map(skill=><div key={skill} className="bg-[#f5f3ec] p-5"><Database size={16} className="mb-7 text-[#244b38]"/><span className="sans text-sm font-semibold">{skill}</span></div>)}</div></div></section> */}
 

@@ -8,8 +8,8 @@
   },
   "hero": {
     "kicker": "Portfólio · Literatura · Educação · Desenvolvimento pessoal",
-    "title": "Histórias que conectam.",
-    "highlight": "Histórias que encantam.",
+    "title": "Histórias que",
+    "highlight": "encantam.",
     "description": "Sou escritora, educadora intercultural e palestrante. Uno criatividade, literatura e educação para construir pontes entre pessoas, ideias e culturas.",
     "ctaBooks": "Conheça meus livros",
     "ctaAbout": "Sobre mim",
@@ -19,9 +19,10 @@
   },
   "about": {
     "eyebrow": "Quem sou",
-    "title": "Entre culturas, histórias e tecnologia.",
-    "body": "Minha trajetória reúne educação intercultural bilíngue, literatura e o universo de dados. Acredito no poder das histórias para ampliar perspectivas e no poder dos dados para apoiar decisões melhores.",
-    "detail": "Este espaço apresenta minha trajetória, minhas publicações, palestras, projetos e competências técnicas. Personalize este texto com sua formação, experiências, conquistas e propósito."
+    "title": "Entre culturas, línguas e histórias.",
+    "body": "Minha trajetória reúne educação intercultural bilíngue e literatura. Acredito no poder das histórias para ampliar perspectivas e para criar um futuro melhor.",
+    "detail": "Este espaço apresenta minha trajetória, minhas publicações, palestras e projetos.",
+    "skills": ["Educação intercultural", "Literatura", "Palestras"]
   },
   "books": {
     "eyebrow": "Autoria",
@@ -56,5 +57,93 @@
     "eyebrow": "Construir ideias",
     "title": "Projetos e oficinas",
     "subtitle": "Estudos de caso, arquitetura e soluções em tecnologia."
-  }
+  },
+  "bookDetails": [
+    {
+        "slug":"uma-desconhecida-conhecida",
+        "title":"Uma Desconhecida Conhecida",
+        "author":"Wayra Chinkariy",
+        "genre":"Ficção Cristã",
+        "cover":"/media/books/una-desconocida-conocida/01.png",
+        "age":"15+",
+        "themes":["natureza","família","valores"],
+        "shortDescription":"Uma narrativa sobre fé e plano de Deus.",
+        "description":"Alva es una joven que emprende un viaje familiar anhelado, pero por infortunios de la vida termina en el seno de una familia extranjera que le oculta una gran verdad.",
+        "year":2026,
+        "pages":32,
+        "language":"Español / Português",
+        "publisher":"Wattpad",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    },
+    {
+        "slug":"sociedades-quebradas",
+        "title":"Sociedades Quebradas",
+        "author":"Wayra Chinkariy",
+        "genre":"Distopia",
+        "cover":"/media/books/sociedades-rotas/01.png",
+        "age":"15+",
+        "themes":["família","infância","amadurecimento"],
+        "shortDescription":"Uma história sobre infâncias, vínculos e as marcas que permanecem.",
+        "description":"Una serie de sucesos llevan a las familias de 4 niños que viven realidades diferentes a que terminen enfrentándose a un mundo que inesperadamente se va carcomiendo desde sus cimientos.",
+        "year":2026,
+        "pages":120,
+        "language":"Español / Português",
+        "publisher":"Wattpad",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    },
+    {
+        "slug":"deixou-as-99-e-a-mim-tambem",
+        "title":"Deixou as 99 e a mim também",
+        "author":"Wayra Chinkariy",
+        "genre":"Ficção Cristã",
+        "cover":"",
+        "age":"Adulto",
+        "themes":["fé","esperança","relacionamentos"],
+        "shortDescription":"Uma narrativa de fé, escolhas e transformação.",
+        "description":"En proceso de escrita.",
+        "year":2026,
+        "pages":240,
+        "language":"Español",
+        "publisher":"Independente",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    },
+    {
+        "slug":"o-peso-da-consciencia",
+        "title":"O peso da consciência",
+        "author":"Wayra Chinkariy",
+        "genre":"Livro infantil ilustrado",
+        "cover":"",
+        "age":"6-7",
+        "themes":["fé","esperança","relacionamentos"],
+        "shortDescription":"Uma narrativa sobre valores.",
+        "description":"Cláudia se mede e se pesa todos os dias para acompanhar o seu crescimento, mas um dia, quando come uma torta de morango antes da hora, desobedecendo a sua mãe, percebe que seu peso aumentou muito no dia seguinte. Logo ela entende que a consciência dela ficou pesada após mentir para a mãe que não havia comido.",
+        "year":2026,
+        "pages":28,
+        "language":"Español / Português",
+        "publisher":"Independente",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    }
+  ],
+  "projectDetails": [
+    {
+      "slug":"programa-nacional-cuna-mas",
+      "title":"Programa Nacional Cuna Más",
+      "category":"Educación",
+      "summary":"Participei do programa para liderar grupos de mães cuidadoras e famílias locais.",
+      "stack":[],
+      "status":"2022"
+    },
+    {
+      "slug":"cuentacuentos",
+      "title":"Cuentacuentos",
+      "category":"Literatura",
+      "summary":"Amo contar histórias para crianças.",
+      "stack":[],
+      "status":"Aceitando propostas"
+    }
+  ]
 }

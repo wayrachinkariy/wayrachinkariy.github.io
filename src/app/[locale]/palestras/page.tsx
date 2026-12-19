@@ -1,4 +1,4 @@
-import {talks} from "@/data/portfolio";
+import {talks} from "@/data/talks";
 import {Link} from "@/i18n/navigation";
 import { setRequestLocale } from "next-intl/server";
 

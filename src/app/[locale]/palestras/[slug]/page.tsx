@@ -1,5 +1,5 @@
 
-import { talks } from "@/data/portfolio";
+import { talks } from "@/data/talks";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import NextImage from "next/image";
