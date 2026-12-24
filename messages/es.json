@@ -31,10 +31,39 @@
     "subtitle": "Historias para distintas edades, temas y caminos.",
     "subtitle2": "Historias para niños."
   },
+  "booksPage": {
+    "eyebrow": "Bibliografía",
+    "title": "Libros escritos",
+    "subtitle": "Explore las obras por edad, género y tema.",
+    "age": "Edad recomendada",
+    "genre": "Género",
+    "topic": "Temas",
+    "year": "Año",
+    "pages": "Páginas",
+    "language": "Idioma",
+    "publisher": "Editorial",
+    "ISBN": "ISBN",
+    "links": "Enlaces",
+    "goToRead": "Leer",
+    "itemLabel": "obra(s)",
+    "goBack": "Todos los libros"
+  },
   "talks": {
     "eyebrow": "Compartir conocimiento",
     "title": "Conferencias y talleres",
     "subtitle": "Conversaciones que inspiran reflexión y cambio."
+  },
+  "talksPage": {
+    "eyebrow": "Encuentros",
+    "title": "Conferencias y talleres",
+    "subtitle": "Contenidos para escuelas, docentes, familias e organizacioes.",
+    "duration": "Duración",
+    "format": "Formato",
+    "content": "Contenidos abordados",
+    "gallery": "Galería",
+    "seeTalk": "Conocer conferencia",
+    "getTalk": "Solicitar esta conferencia",
+    "goBack": "Todas las conferencia"
   },
   "data": {
     "eyebrow": "Tecnología y análisis",
@@ -48,7 +77,9 @@
     "cta": "Contáctame"
   },
   "common": {
-    "viewAll": "Ver todos"
+    "viewAll": "Ver todos",
+    "AllFilter": "Todos",
+    "Homepage": "Início"
   },
   "footer": {
     "rights": "Todos los derechos reservados."
@@ -65,7 +96,7 @@
         "author":"Wayra Chinkariy",
         "genre":"Ficción Cristiana",
         "cover":"/media/books/una-desconocida-conocida/01.png",
-        "age":"15+",
+        "age":"15+ años",
         "themes":["natureza","família","valores"],
         "shortDescription":"Uma narrativa sobre fé e plano de Deus.",
         "description":"Alva es una joven que emprende un viaje familiar anhelado, pero por infortunios de la vida termina en el seno de una familia extranjera que le oculta una gran verdad.",
@@ -82,7 +113,7 @@
         "author":"Wayra Chinkariy",
         "genre":"Distopía",
         "cover":"/media/books/sociedades-rotas/01.png",
-        "age":"15+",
+        "age":"15+ años",
         "themes":["família","infância","amadurecimento"],
         "shortDescription":"Uma história sobre infâncias, vínculos e as marcas que permanecem.",
         "description":"Una serie de sucesos llevan a las familias de 4 niños que viven realidades diferentes a que terminen enfrentándose a un mundo que inesperadamente se va carcomiendo desde sus cimientos.",
@@ -116,10 +147,44 @@
         "author":"Wayra Chinkariy",
         "genre":"Livro infantil ilustrado",
         "cover":"",
-        "age":"6-7",
+        "age":"6-7 años",
         "themes":["fé","esperança","relacionamentos"],
         "shortDescription":"Uma narrativa sobre valores.",
         "description":"Cláudia se mede e se pesa todos os dias para acompanhar o seu crescimento, mas um dia, quando come uma torta de morango antes da hora, desobedecendo a sua mãe, percebe que seu peso aumentou muito no dia seguinte. Logo ela entende que a consciência dela ficou pesada após mentir para a mãe que não havia comido.",
+        "year":2026,
+        "pages":28,
+        "language":"Español",
+        "publisher":"Independente",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    },
+    {
+        "slug":"un-piojo-me-conto",
+        "title":"Un piojo me contó",
+        "author":"Wayra Chinkariy",
+        "genre":"Livro infantil ilustrado",
+        "cover":"",
+        "age":"6-7 años",
+        "themes":["fé","esperança","relacionamentos"],
+        "shortDescription":"Uma narrativa sobre mentira.",
+        "description":"Tonho já não queria mais tomar banho. Contou uma mentira à sua mãe dizendo que um piolho lhe disse que tomar banho o deixaria resfriado e conseguiu escapar do banho por três dias. Quando um piolho que também odeia tomar banho apareceu, questionando a mentira, chamou toda a sua família e amigos para habitar em sua cabeça.",
+        "year":2026,
+        "pages":28,
+        "language":"Español",
+        "publisher":"Independente",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    },
+    {
+        "slug":"el-manzano",
+        "title":"El manzano",
+        "author":"Wayra Chinkariy",
+        "genre":"Livro infantil ilustrado",
+        "cover":"",
+        "age":"6-7 años",
+        "themes":["fé","esperança","relacionamentos"],
+        "shortDescription":"Uma narrativa sobre abandono.",
+        "description":"Uma menina sempre chama os seus pais para brincar com ela, mas estão sempre ocupados. Sua única companhia é seu gato Titi. Ao perdê-lo, ela começa a brincar no topo da macieira do seu quintal, que arranca as suas raízes e sai caminhando com ela numa rápida aventura.",
         "year":2026,
         "pages":28,
         "language":"Español",

@@ -31,10 +31,46 @@
     "subtitle": "Histórias para diferentes idades, temas e jornadas.",
     "subtitle2": "Histórias para crianças."
   },
+  "booksPage": {
+    "eyebrow": "Bibliografia",
+    "title": "Livros escritos",
+    "subtitle": "Explore as obras por faixa etária, gênero e tema.",
+    "age": "Faixa etária",
+    "genre": "Gênero",
+    "topic": "Temas",
+    "year": "Ano",
+    "pages": "Páginas",
+    "language": "Idioma",
+    "publisher": "Editora",
+    "ISBN": "ISBN",
+    "links": "Links",
+    "goToRead": "Ler",
+    "itemLabel": "obra(s)",
+    "goBack": "Todos os livros"
+  },
   "talks": {
     "eyebrow": "Compartilhar conhecimento",
     "title": "Palestras e oficinas",
     "subtitle": "Conversas que inspiram reflexão e mudança."
+  },
+  "talksPage": {
+    "eyebrow": "Encontros",
+    "title": "Palestras e oficinas",
+    "subtitle": "Conteúdos para escolas, educadores, famílias e organizações.",
+    "duration": "Duração",
+    "format": "Formato",
+    "content": "Conteúdos abordados",
+    "gallery": "Galeria",
+    "seeTalk": "Conhecer palestra",
+    "getTalk": "Solicitar esta palestra",
+    "goBack": "Todas as palestras"
+  },
+  "talkPage": {
+    "eyebrow": "Encontros",
+    "title": "Palestras e oficinas",
+    "subtitle": "Conteúdos para escolas, educadores, famílias e organizações.",
+    "seeTalk": "Conhecer palestra",
+    "goBack": "Todas as palestras"
   },
   "data": {
     "eyebrow": "Tecnologia & análise",
@@ -48,7 +84,9 @@
     "cta": "Entre em contato"
   },
   "common": {
-    "viewAll": "Ver todos"
+    "viewAll": "Ver todos",
+    "AllFilter": "Todos",
+    "Homepage": "Início"
   },
   "footer": {
     "rights": "Todos os direitos reservados."
@@ -65,7 +103,7 @@
         "author":"Wayra Chinkariy",
         "genre":"Ficção Cristã",
         "cover":"/media/books/uma-desconhecida-conhecida/01.png",
-        "age":"15+",
+        "age":"15+ anos",
         "themes":["natureza","família","valores"],
         "shortDescription":"Uma narrativa sobre fé e plano de Deus.",
         "description":"Alva é uma jovem que inicia uma viagem tão sonhada em família, entretando, por infortúnios da vida, termina no seio de uma família estrangeira que lhe oculta uma grande verdade.",
@@ -82,7 +120,7 @@
         "author":"Wayra Chinkariy",
         "genre":"Distopia",
         "cover":"/media/books/sociedades-quebradas/01.png",
-        "age":"15+",
+        "age":"15+ anos",
         "themes":["família","infância","amadurecimento"],
         "shortDescription":"Uma história sobre infâncias, vínculos e as marcas que permanecem.",
         "description":"Uma série de acontecimentos leva as famílias de quatro crianças, que vivem realidades diferentes, a enfrentar um mundo que, inesperadamente, vai sendo corroído desde os seus alicerces.",
@@ -116,10 +154,44 @@
         "author":"Wayra Chinkariy",
         "genre":"Livro infantil ilustrado",
         "cover":"",
-        "age":"6-7",
+        "age":"6-7 anos",
         "themes":["fé","esperança","relacionamentos"],
         "shortDescription":"Uma narrativa sobre valores.",
         "description":"Cláudia se mede e se pesa todos os dias para acompanhar o seu crescimento, mas um dia, quando come uma torta de morango antes da hora, desobedecendo a sua mãe, percebe que seu peso aumentou muito no dia seguinte. Logo ela entende que a consciência dela ficou pesada após mentir para a mãe que não havia comido.",
+        "year":2026,
+        "pages":28,
+        "language":"Português",
+        "publisher":"Independente",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    },
+    {
+        "slug":"um-piolho-me-contou",
+        "title":"Um piolho me contou",
+        "author":"Wayra Chinkariy",
+        "genre":"Livro infantil ilustrado",
+        "cover":"",
+        "age":"6-7 anos",
+        "themes":["fé","esperança","relacionamentos"],
+        "shortDescription":"Uma narrativa sobre mentira.",
+        "description":"Tonho já não queria mais tomar banho. Contou uma mentira à sua mãe dizendo que um piolho lhe disse que tomar banho o deixaria resfriado e conseguiu escapar do banho por três dias. Quando um piolho que também odeia tomar banho apareceu, questionando a mentira, chamou toda a sua família e amigos para habitar em sua cabeça.",
+        "year":2026,
+        "pages":28,
+        "language":"Português",
+        "publisher":"Independente",
+        "isbn":"",
+        "buyLinks":[{"label":"Comprar","url":"#"}]
+    },
+    {
+        "slug":"a-macieira",
+        "title":"A macieira",
+        "author":"Wayra Chinkariy",
+        "genre":"Livro infantil ilustrado",
+        "cover":"",
+        "age":"6-7 anos",
+        "themes":["fé","esperança","relacionamentos"],
+        "shortDescription":"Uma narrativa sobre abandono.",
+        "description":"Uma menina sempre chama os seus pais para brincar com ela, mas estão sempre ocupados. Sua única companhia é seu gato Titi. Ao perdê-lo, ela começa a brincar no topo da macieira do seu quintal, que arranca as suas raízes e sai caminhando com ela numa rápida aventura.",
         "year":2026,
         "pages":28,
         "language":"Português",

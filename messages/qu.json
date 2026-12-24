@@ -31,10 +31,39 @@
     "subtitle": "Imaymana watayuq runakunapaq willakuykuna.",
     "subtitle2": "Imaymana watayuq runakunapaq willakuykuna."
   },
+  "booksPage": {
+    "eyebrow": "Bibliografia",
+    "title": "Livros escritos",
+    "subtitle": "Explore as obras por faixa etária, gênero e tema.",
+    "age": "Edad recomendada",
+    "genre": "Género",
+    "topic": "Temas",
+    "year": "Año",
+    "pages": "Páginas",
+    "language": "Idioma",
+    "publisher": "Editorial",
+    "ISBN": "ISBN",
+    "links": "Enlaces",
+    "goToRead": "Leer",
+    "itemLabel": "obra(s)",
+    "goBack": "Todos los libros"
+  },
   "talks": {
     "eyebrow": "Yachay qunakuy",
     "title": "Rimanakuykuna",
     "subtitle": "Yuyaymanayta kallpachaq rimaykuna."
+  },
+  "talksPage": {
+    "eyebrow": "Encontros",
+    "title": "Palestras e oficinas",
+    "subtitle": "Conteúdos para escolas, educadores, famílias e organizações.",
+    "duration": "Duración",
+    "format": "Formato",
+    "content": "Contenidos abordados",
+    "gallery": "Galería",
+    "seeTalk": "Conocer conferencia",
+    "getTalk": "Solicitar esta conferencia",
+    "goBack": "Todas las conferencia"
   },
   "data": {
     "eyebrow": "Tecnología",
@@ -48,7 +77,9 @@
     "cta": "Rimay"
   },
   "common": {
-    "viewAll": "Llapanta qhaway"
+    "viewAll": "Llapanta qhaway",
+    "AllFilter": "Todos",
+    "Homepage": "Início"
   },
   "footer": {
     "rights": "Llapa hayñikuna waqaychasqa."

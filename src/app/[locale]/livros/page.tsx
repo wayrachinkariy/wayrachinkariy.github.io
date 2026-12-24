@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, getMessages, setRequestLocale } from "next-intl/server";
 import BooksClient from "./BooksClient";
 
 export default async function BooksPage({
@@ -11,11 +11,12 @@ export default async function BooksPage({
   setRequestLocale(locale);
 
   const t = await getTranslations();
+  const messages = await getMessages();
 
   return (
     <BooksClient
       books={t.raw("bookDetails")}
-      translations={t.raw("books")}
+      t={messages}
     />
   );
 }

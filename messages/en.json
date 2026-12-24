@@ -31,10 +31,39 @@
     "subtitle": "Stories for different ages, themes, and journeys.",
     "subtitle2": "Stories for different ages, themes, and journeys."
   },
+  "booksPage": {
+    "eyebrow": "Bibliografia",
+    "title": "Livros escritos",
+    "subtitle": "Explore as obras por faixa etária, gênero e tema.",
+    "age": "Age",
+    "genre": "Genre",
+    "topic": "Topics",
+    "year": "Year",
+    "pages": "Pages",
+    "language": "Language",
+    "publisher": "Publisher",
+    "ISBN": "ISBN",
+    "links": "Links",
+    "goToRead": "Read",
+    "itemLabel": "book(s)",
+    "goBack": "All books"
+  },
   "talks": {
     "eyebrow": "Sharing knowledge",
     "title": "Talks and workshops",
     "subtitle": "Conversations that inspire reflection and change."
+  },
+  "talksPage": {
+    "eyebrow": "Encntros",
+    "title": "Palestras e oficinas",
+    "subtitle": "Conteúdos para escolas, educadores, famílias e organizações.",
+    "duration": "Duration",
+    "format": "Format",
+    "content": "Content",
+    "gallery": "Gallery",
+    "seeTalk": "See talk",
+    "getTalk": "Get talk",
+    "goBack": "All talks"
   },
   "data": {
     "eyebrow": "Technology & analytics",
@@ -48,7 +77,9 @@
     "cta": "Get in touch"
   },
   "common": {
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "AllFilter": "All",
+    "Homepage": "Home"
   },
   "footer": {
     "rights": "All rights reserved."

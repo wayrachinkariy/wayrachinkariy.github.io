@@ -15,22 +15,27 @@ type FilterConfig = {
 
 interface Props {
   books: Book[];
-  translations: object;
+  t: Record<string, any>;
 }
 
-export default function BooksClient({ books, translations }: Props) {
+export default function BooksClient({ books, t }: Props) {
 
-  const [age, setAge] = useState("Todos");
-  const [genre, setGenre] = useState("Todos");
-  const [theme, setTheme] = useState("Todos");
+  const [age, setAge] = useState(t.common.AllFilter);
+  const [genre, setGenre] = useState(t.common.AllFilter);
+  const [theme, setTheme] = useState(t.common.AllFilter);
+
+  const ages = [
+    t.common.AllFilter,
+    ...Array.from(new Set(books.map((b) => b.age))),
+  ];
 
   const genres = [
-    "Todos",
+    t.common.AllFilter,
     ...Array.from(new Set(books.map((b) => b.genre))),
   ];
 
   const themes = [
-    "Todos",
+    t.common.AllFilter,
     ...Array.from(new Set(books.flatMap((b) => b.themes))),
   ];
 
@@ -38,28 +43,28 @@ export default function BooksClient({ books, translations }: Props) {
     () =>
       books.filter(
         (b) =>
-          (age === "Todos" || b.age === age) &&
-          (genre === "Todos" || b.genre === genre) &&
-          (theme === "Todos" || b.themes.includes(theme))
+          (age === t.common.AllFilter || b.age === age) &&
+          (genre === t.common.AllFilter || b.genre === genre) &&
+          (theme === t.common.AllFilter || b.themes.includes(theme))
       ),
     [age, genre, theme]
   );
 
   const filters: FilterConfig[] = [
     {
-      label: "Faixa etária",
+      label: t.booksPage.age,
       value: age,
       setter: setAge,
-      options: ["Todos", "3–5", "6-7", "15+"],
+      options: ages,
     },
     {
-      label: "Gênero",
+      label: t.booksPage.genre,
       value: genre,
       setter: setGenre,
       options: genres,
     },
     {
-      label: "Tema",
+      label: t.booksPage.topic,
       value: theme,
       setter: setTheme,
       options: themes,
@@ -69,15 +74,15 @@ export default function BooksClient({ books, translations }: Props) {
   return (
     <main className="container py-12">
       <Link href="/" className="text-emerald-800 text-sm">
-        ← Início
+        ← {t.common.Homepage}
       </Link>
 
-      <p className="eyebrow mt-10">Bibliografia</p>
+      <p className="eyebrow mt-10">{t.booksPage.eyebrow}</p>
 
-      <h1 className="section-title mt-3">Livros publicados</h1>
+      <h1 className="section-title mt-3">{t.booksPage.title}</h1>
 
       <p className="mt-3 text-stone-600">
-        Explore as obras por faixa etária, gênero e tema.
+        {t.booksPage.subtitle}
       </p>
 
       <div className="mt-8 grid sm:grid-cols-3 gap-3">
@@ -154,7 +159,7 @@ export default function BooksClient({ books, translations }: Props) {
 
             <div className="p-5">
               <p className="text-xs text-emerald-800">
-                {b.genre} · {b.age} anos
+                {b.genre} · {b.age}
               </p>
 
               <h2 className="mt-2 text-xl font-bold">

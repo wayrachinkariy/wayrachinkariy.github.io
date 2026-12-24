@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import BookDetailsClient from "./BookDetailsClient";
 import { Book } from "@/data/books";
 import pt from "../../../../../messages/pt.json";
@@ -34,11 +34,12 @@ export default async function BookDetail({
   setRequestLocale(locale);
 
   const t = await getTranslations();
+  const messages = await getMessages();
 
   return (
     <BookDetailsClient
       books={t.raw("bookDetails")}
-      translations={t.raw("books")}
+      t={messages}
       slug={slug}
     />
   );
