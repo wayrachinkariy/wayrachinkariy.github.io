@@ -6,7 +6,6 @@ import NextImage from "next/image";
 import { mediaPath } from "@/lib/paths";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {LocaleSwitcher} from "@/components/locale-switcher";
-import { Section } from "lucide-react";
 
 export function generateStaticParams() {
   return talks.map((t) => ({ slug: t.slug }));

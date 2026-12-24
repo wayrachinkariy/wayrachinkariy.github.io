@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import NextImage from "next/image";
 import {LocaleSwitcher} from "@/components/locale-switcher";
 import { mediaPath } from "@/lib/paths";
+import { useTranslations } from "next-intl";
 
 type FilterConfig = {
   label: string;
@@ -16,27 +17,28 @@ type FilterConfig = {
 
 interface Props {
   books: Book[];
-  t: Record<string, any>;
 }
 
-export default function BooksClient({ books, t }: Props) {
+export default function BooksClient({ books }: Props) {
 
-  const [age, setAge] = useState(t.common.AllFilter);
-  const [genre, setGenre] = useState(t.common.AllFilter);
-  const [theme, setTheme] = useState(t.common.AllFilter);
+  const t = useTranslations();
+
+  const [age, setAge] = useState(t("common.AllFilter"));
+  const [genre, setGenre] = useState(t("common.AllFilter"));
+  const [theme, setTheme] = useState(t("common.AllFilter"));
 
   const ages = [
-    t.common.AllFilter,
+    t("common.AllFilter"),
     ...Array.from(new Set(books.map((b) => b.age))),
   ];
 
   const genres = [
-    t.common.AllFilter,
+    t("common.AllFilter"),
     ...Array.from(new Set(books.map((b) => b.genre))),
   ];
 
   const themes = [
-    t.common.AllFilter,
+    t("common.AllFilter"),
     ...Array.from(new Set(books.flatMap((b) => b.themes))),
   ];
 
@@ -44,28 +46,28 @@ export default function BooksClient({ books, t }: Props) {
     () =>
       books.filter(
         (b) =>
-          (age === t.common.AllFilter || b.age === age) &&
-          (genre === t.common.AllFilter || b.genre === genre) &&
-          (theme === t.common.AllFilter || b.themes.includes(theme))
+          (age === t("common.AllFilter") || b.age === age) &&
+          (genre === t("common.AllFilter") || b.genre === genre) &&
+          (theme === t("common.AllFilter") || b.themes.includes(theme))
       ),
     [age, genre, theme]
   );
 
   const filters: FilterConfig[] = [
     {
-      label: t.booksPage.age,
+      label: t("booksPage.age"),
       value: age,
       setter: setAge,
       options: ages,
     },
     {
-      label: t.booksPage.genre,
+      label: t("booksPage.genre"),
       value: genre,
       setter: setGenre,
       options: genres,
     },
     {
-      label: t.booksPage.topic,
+      label: t("booksPage.topic"),
       value: theme,
       setter: setTheme,
       options: themes,
@@ -75,25 +77,25 @@ export default function BooksClient({ books, t }: Props) {
   return (
     <main>
         <header className="container flex items-center justify-between py-6 border-b border-[#dcded4]">
-          <Link href="/" className="leading-none"><span className="studio-mark text-2xl">WAYRA CHINKARIY</span><span className="block sans text-[9px] tracking-[.22em] text-stone-500 mt-1">{t.nav.subtitle}</span></Link>
+          <Link href="/" className="leading-none"><span className="studio-mark text-2xl">WAYRA CHINKARIY</span><span className="block sans text-[9px] tracking-[.22em] text-stone-500 mt-1">{t("nav.subtitle")}</span></Link>
           <nav className="hidden lg:flex items-center gap-7 sans text-[11px] uppercase tracking-[.12em] text-stone-600">
-            <Link href="/">{t.common.Homepage}</Link>
-            <Link href={{pathname: '/', hash: 'sobre'}}>{t.nav.about}</Link>
-            <Link href={{pathname: '/', hash: 'livros'}}>{t.nav.books}</Link>
-            <Link href={{pathname: '/', hash: 'palestras'}}>{t.nav.talks}</Link>
-            <Link href={{pathname: '/', hash: 'projetos'}}>{t.nav.projects}</Link>
+            <Link href="/">{t("common.Homepage")}</Link>
+            <Link href={{pathname: '/', hash: 'sobre'}}>{t("nav.about")}</Link>
+            <Link href={{pathname: '/', hash: 'livros'}}>{t("nav.books")}</Link>
+            <Link href={{pathname: '/', hash: 'palestras'}}>{t("nav.talks")}</Link>
+            <Link href={{pathname: '/', hash: 'projetos'}}>{t("nav.projects")}</Link>
           </nav>
-          <div className="flex items-center gap-4"><LocaleSwitcher /><a href="mailto:wayrachinkariy@gmail.com" className="sans text-[11px] uppercase tracking-[.12em] border-b border-[#244b38] pb-1">{t.nav.contact} ↗</a></div>
+          <div className="flex items-center gap-4"><LocaleSwitcher /><a href="mailto:wayrachinkariy@gmail.com" className="sans text-[11px] uppercase tracking-[.12em] border-b border-[#244b38] pb-1">{t("nav.contact")} ↗</a></div>
         </header>
     
       <section className="container py-12">
 
-        <p className="eyebrow mt-0">{t.booksPage.eyebrow}</p>
+        <p className="eyebrow mt-0">{t("booksPage.eyebrow")}</p>
 
-        <h1 className="section-title mt-3">{t.booksPage.title}</h1>
+        <h1 className="section-title mt-3">{t("booksPage.title")}</h1>
 
         <p className="mt-3 text-stone-600">
-          {t.booksPage.subtitle}
+          {t("booksPage.subtitle")}
         </p>
 
         <div className="mt-8 grid sm:grid-cols-3 gap-3">
