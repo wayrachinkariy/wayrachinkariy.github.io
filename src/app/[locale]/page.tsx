@@ -74,7 +74,15 @@ export default async function HomePage({
     </section>
 
     <section id="livros" className="container py-20 md:py-24">
-      <div className="flex flex-wrap justify-between gap-5 items-end"><div><p className="eyebrow">{t("books.eyebrow")}</p><h2 className="section-title mt-4">{t("books.title")}</h2><p className="mt-4 sans text-sm text-stone-500">{t("books.subtitle")}</p></div><Link href="/livros" className="sans text-xs uppercase tracking-[.12em] text-[#244b38] border-b border-[#244b38] pb-2">{t("common.viewAll")} <ArrowRight className="inline" size={14}/></Link></div>
+      <div className="flex flex-wrap justify-between gap-5 items-end">
+        <div>
+          <p className="eyebrow">{t("books.eyebrow")}</p>
+          <h2 className="section-title mt-4">{t("books.title")}</h2>
+          <p className="mt-4 sans text-sm text-stone-500">{t("books.subtitle")}</p>
+        </div>
+        <Link href="/livros?topic=romance" className="sans text-xs uppercase tracking-[.12em] text-[#244b38] border-b border-[#244b38] pb-2">{t("common.viewAll")} <ArrowRight className="inline" size={14}/></Link>
+      </div>
+      
       <div className="mt-10 grid md:grid-cols-3 gap-5">
         {books.filter((book) => book.genre != "Livro infantil ilustrado").slice(0,3).map((book,i)=>
           <Link key={book.slug} href={`/livros/${book.slug}`} className="group">
@@ -123,7 +131,14 @@ export default async function HomePage({
         </Link>)}
       </div>
       
-      <div className="flex flex-wrap justify-between gap-5 items-end"><div><h2 className="section-title mt-4">{t("books.title2")}</h2><p className="mt-4 sans text-sm text-stone-500">{t("books.subtitle2")}</p></div><Link href="/livros" className="sans text-xs uppercase tracking-[.12em] text-[#244b38] border-b border-[#244b38] pb-2">{t("common.viewAll")} <ArrowRight className="inline" size={14}/></Link></div>
+      <div className="flex flex-wrap justify-between gap-5 items-end">
+        <div>
+          <h2 className="section-title mt-4">{t("books.title2")}</h2>
+          <p className="mt-4 sans text-sm text-stone-500">{t("books.subtitle2")}</p>
+        </div>
+        <Link href="/livros?genre=Livro infantil ilustrado" className="sans text-xs uppercase tracking-[.12em] text-[#244b38] border-b border-[#244b38] pb-2">{t("common.viewAll")} <ArrowRight className="inline" size={14}/></Link>
+      </div>
+      
       <div className="mt-10 grid md:grid-cols-3 gap-5">{books.filter((book) => book.genre == "Livro infantil ilustrado").slice(0,3).map((book,i)=><Link key={book.slug} href={`/livros/${book.slug}`} className="group"><div className="aspect-[4/4.4] bg-[#e8e6dc] flex items-center justify-center p-8 relative overflow-hidden"><span className="absolute top-5 left-5 sans text-[10px] tracking-[.15em] text-stone-500">0{i+1} / PUBLICAÇÃO</span><div className="w-40 h-56 bg-[#244b38] text-[#f5f3ec] shadow-xl p-5 flex flex-col justify-between rotate-[-3deg] group-hover:rotate-0 transition duration-500"><BookOpen size={18}/><span className="text-2xl leading-[.95]">{book.title}</span><span className="sans text-[9px] tracking-[.12em]">{book.author}</span></div></div><div className="pt-5 border-b border-[#dcded4] pb-5"><p className="eyebrow !text-[.6rem]">{book.genre}</p><h3 className="mt-2 text-2xl">{book.title}</h3><p className="mt-2 sans text-xs leading-6 text-stone-500">{book.shortDescription}</p></div></Link>)}</div>
     </section>
 

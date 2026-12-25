@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Book } from "@/data/books";
 import { Link } from "@/i18n/navigation";
 import NextImage from "next/image";
 import {LocaleSwitcher} from "@/components/locale-switcher";
 import { mediaPath } from "@/lib/paths";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 
 type FilterConfig = {
   label: string;
@@ -22,10 +23,17 @@ interface Props {
 export default function BooksClient({ books }: Props) {
 
   const t = useTranslations();
+  const searchParams = useSearchParams();
 
   const [age, setAge] = useState(t("common.AllFilter"));
   const [genre, setGenre] = useState(t("common.AllFilter"));
   const [theme, setTheme] = useState(t("common.AllFilter"));
+
+  useEffect(() => {
+    setGenre(searchParams.get("genre") || t("common.AllFilter"));
+    setTheme(searchParams.get("topic") || t("common.AllFilter"));
+    setAge(searchParams.get("age") || t("common.AllFilter"));
+  }, [searchParams]);
 
   const ages = [
     t("common.AllFilter"),
