@@ -38,13 +38,19 @@ export default async function HomePage({
         <div className="mt-14 flex items-center gap-3 sans text-[10px] uppercase tracking-[.12em] text-stone-500"><Globe2 size={15}/>{t("hero.languages")}</div>
       </div>
       <div className="relative">
-        <div className="aspect-[4/5] bg-[#dfe4d9] relative overflow-hidden flex flex-col justify-between p-8 md:p-10">
-          <div className="absolute inset-0 opacity-60" style={{backgroundImage:"linear-gradient(135deg, transparent 48%, rgba(36,75,56,.12) 49%, transparent 50%), radial-gradient(ellipse at 70% 25%, #f5f3ec 0%, transparent 45%)",backgroundSize:"42px 42px,100% 100%"}}/>
+        <div className="h-135 aspect-[473/825] bg-[#dfe4d9] relative overflow-hidden flex flex-col justify-between p-8 md:p-10">
+          <NextImage
+                    src={mediaPath("/media/profile/photo.png")}
+                    alt="Profile photo"
+                    fill
+                    unoptimized
+                  />
+          {/* <div className="absolute inset-0 opacity-60" style={{backgroundImage:"linear-gradient(135deg, transparent 48%, rgba(36,75,56,.12) 49%, transparent 50%), radial-gradient(ellipse at 70% 25%, #f5f3ec 0%, transparent 45%)",backgroundSize:"42px 42px,100% 100%"}}/>
           <div className="relative flex justify-between items-start"><span className="eyebrow !text-[#244b38]">Independent practice</span><span className="sans text-xs">01 — 04</span></div>
           <div className="relative"><p className="eyebrow !text-[#244b38]">{t("hero.visualLabel")}</p><p className="mt-3 text-5xl md:text-6xl leading-[.9] tracking-[-.06em]">Ideas<br/><em>into</em><br/>impact.</p></div>
-          <div className="relative flex justify-between items-end sans text-[10px] uppercase tracking-[.14em]"><span>Literature<br/>Education<br/>Data</span><span>Brazil · Peru<br/>Global perspective</span></div>
+          <div className="relative flex justify-between items-end sans text-[10px] uppercase tracking-[.14em]"><span>Literature<br/>Education<br/>Data</span><span>Brazil · Peru<br/>Global perspective</span></div> */}
         </div>
-        <div className="absolute -bottom-5 -left-5 bg-[#f5f3ec] border border-[#dcded4] p-5 max-w-[230px]"><p className="eyebrow">{t("hero.cardLabel")}</p><p className="mt-2 text-xl leading-tight">A practice across disciplines.</p></div>
+        <div className="absolute -bottom-5 -left-5 bg-[#f5f3ec] border border-[#dcded4] p-5 max-w-[230px]"><p className="eyebrow">{t("about.citationLevel1")}</p><p className="mt-2 text-xl leading-tight">{t("about.citationLevel2")}</p></div>
       </div>
     </section>
 

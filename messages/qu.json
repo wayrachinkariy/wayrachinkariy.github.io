@@ -23,7 +23,10 @@
     "title": "Kawsaykunapura, willakuykunapura, tecnología.",
     "body": "Ñuqap ñanqa iskay simipi yachachiyta, qillqayta, datos yachaytawan huñun. Willakuykunaqa yuyaykunata mast'arinku; datosñataq allin akllaykunata yanapan.",
     "detail": "Kaypi ñawpaq purisqayta, liwrukunayta, rimanakuykunayta, proyectokunata, yachaykunaytawan riqsichiy.",
-    "skills": ["Educação intercultural", "Literatura", "Palestras"]
+    "skills": ["Educação intercultural", "Literatura", "Palestras"],
+    "citationLevel1": "Wayra Chinkariy",
+    "citationLevel2": "Escritora, profesora y conferencista.",
+    "photoAlt": "Foto de perfil"
   },
   "books": {
     "eyebrow": "Qillqay",

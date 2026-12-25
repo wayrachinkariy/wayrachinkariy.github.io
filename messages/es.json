@@ -23,7 +23,10 @@
     "title": "Entre culturas, historias y tecnología.",
     "body": "Mi trayectoria reúne educación intercultural bilingüe, literatura y el universo de los datos. Creo en el poder de las historias para ampliar perspectivas y en el poder de los datos para apoyar mejores decisiones.",
     "detail": "Este espacio presenta mi trayectoria, publicaciones, conferencias, proyectos y competencias técnicas. Personaliza este texto con tu formación, experiencia y propósito.",
-    "skills": ["Educação intercultural", "Literatura", "Palestras"]
+    "skills": ["Educação intercultural", "Literatura", "Palestras"],
+    "citationLevel1": "Wayra Chinkariy",
+    "citationLevel2": "Escritora, profesora y conferencista.",
+    "photoAlt": "Foto de perfil"
   },
   "books": {
     "eyebrow": "Autoría",

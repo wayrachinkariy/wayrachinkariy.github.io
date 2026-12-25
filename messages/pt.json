@@ -15,15 +15,17 @@
     "ctaBooks": "Conheça meus livros",
     "ctaAbout": "Sobre mim",
     "languages": "Disponível em português, espanhol, inglês e quéchua",
-    "visualLabel": "Pensamento interdisciplinar",
-    "cardLabel": "Atuação em diferentes áreas"
+    "visualLabel": "Pensamento interdisciplinar"
   },
   "about": {
     "eyebrow": "Quem sou",
     "title": "Entre culturas, línguas e histórias.",
     "body": "Minha trajetória reúne educação intercultural bilíngue e literatura. Acredito no poder das histórias para ampliar perspectivas e para criar um futuro melhor.",
     "detail": "Este espaço apresenta minha trajetória, minhas publicações, palestras e projetos.",
-    "skills": ["Educação intercultural", "Literatura", "Palestras"]
+    "skills": ["Educação intercultural", "Literatura", "Palestras"],
+    "citationLevel1": "Wayra Chinkariy",
+    "citationLevel2": "Escritora, professora e palestrante.",
+    "photoAlt": "Foto de perfil"
   },
   "books": {
     "eyebrow": "Autoria",
@@ -99,7 +101,7 @@
   },
   "bookDetails": [
     {
-        "slug":"uma-desconhecida-conhecida",
+        "slug":"una-desconocida-conocida",
         "title":"Uma Desconhecida Conhecida",
         "author":"Wayra Chinkariy",
         "genre":"Ficção Cristã",
@@ -116,7 +118,7 @@
         "buyLinks":[{"label":"Comprar","url":"#"}]
     },
     {
-        "slug":"sociedades-quebradas",
+        "slug":"sociedades-rotas",
         "title":"Sociedades Quebradas",
         "author":"Wayra Chinkariy",
         "genre":"Distopia",
@@ -133,7 +135,7 @@
         "buyLinks":[{"label":"Comprar","url":"#"}]
     },
     {
-        "slug":"deixou-as-99-e-a-mim-tambem",
+        "slug":"dejo-las-99-y-tambien-a-mi",
         "title":"Deixou as 99 e a mim também",
         "author":"Wayra Chinkariy",
         "genre":"Ficção Cristã",
@@ -150,7 +152,7 @@
         "buyLinks":[{"label":"Comprar","url":"#"}]
     },
     {
-        "slug":"o-peso-da-consciencia",
+        "slug":"el-peso-de-la-consciencia",
         "title":"O peso da consciência",
         "author":"Wayra Chinkariy",
         "genre":"Livro infantil ilustrado",
@@ -167,7 +169,7 @@
         "buyLinks":[{"label":"Comprar","url":"#"}]
     },
     {
-        "slug":"um-piolho-me-contou",
+        "slug":"un-piojo-me-conto",
         "title":"Um piolho me contou",
         "author":"Wayra Chinkariy",
         "genre":"Livro infantil ilustrado",
@@ -184,7 +186,7 @@
         "buyLinks":[{"label":"Comprar","url":"#"}]
     },
     {
-        "slug":"a-macieira",
+        "slug":"el-manzano",
         "title":"A macieira",
         "author":"Wayra Chinkariy",
         "genre":"Livro infantil ilustrado",

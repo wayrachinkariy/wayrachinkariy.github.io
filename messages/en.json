@@ -23,7 +23,10 @@
     "title": "Between cultures, stories, and technology.",
     "body": "My background brings together bilingual intercultural education, literature, and the world of data. I believe stories broaden perspectives and data helps people make better decisions.",
     "detail": "This space introduces my background, publications, talks, projects, and technical skills. Personalize it with your education, experience, achievements, and purpose.",
-    "skills": ["Educação intercultural", "Literatura", "Palestras"]
+    "skills": ["Educação intercultural", "Literatura", "Palestras"],
+    "citationLevel1": "Wayra Chinkariy",
+    "citationLevel2": "Writer, teacher and speaker.",
+    "photoAlt": "Profile picture"
   },
   "books": {
     "eyebrow": "Writing",
