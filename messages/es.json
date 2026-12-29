@@ -144,7 +144,7 @@
         "status":"Aguardando publicación",
         "publisher":"Editora Vida",
         "isbn":"",
-        "links":[{"label":"Pre-venta","sendMail": "PreSale"}]
+        "links":[{"label":"Pre-venta","sendMail": "preSale"}]
     },
     {
         "slug":"una-desconocida-conocida",

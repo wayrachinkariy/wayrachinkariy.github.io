@@ -132,7 +132,7 @@
         "author":"Wayra Chinkariy",
         "genre":"Novel",
         "category":"Christian Fiction",
-        "cover":"/media/books/dejo-las-99-y-tambien-a-mi/01.png",
+        "cover":"/media/books/dejo-a-las-99-y-tambien-a-mi/01.png",
         "age":"Adult",
         "RecommendedAge":"18+",
         "themes":["God", "divine purpose", "faith", "hope", "atheism", "drama", "mistery"],
@@ -144,7 +144,7 @@
         "status":"Waiting for publishing",
         "publisher":"Vida",
         "isbn":"",
-        "links":[{"label":"Pre-sale","sendMail": "PreSale"}]
+        "links":[{"label":"Pre-sale","sendMail": "preSale"}]
     },
     {
         "slug":"una-desconocida-conocida",

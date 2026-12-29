@@ -39,7 +39,7 @@ export async function generateMetadata({
         url: "/media/og/default.png",
         width: 1200,
         height: 630,
-        alt: "Portafolio de Wayra Chinkariy",
+        alt: "Wayra Chinkariy",
         },
       ],
     },

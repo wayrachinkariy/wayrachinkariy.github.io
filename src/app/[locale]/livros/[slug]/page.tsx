@@ -56,7 +56,7 @@ export async function generateMetadata({
       url: `https://wayrachinkariy.github.io/${locale}/livros/${slug}`,
       images: [
         {
-          url: book?.cover ?? "",
+          url: book?.cover.replace("01.png", "og.jpg") ?? "",
           width: 1200,
           height: 630,
           alt: title,
