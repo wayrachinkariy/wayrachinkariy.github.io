@@ -8,16 +8,40 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 
+const siteUrl = "https://wayrachinkariy.github.io";
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "WAYRA CHINKARIY | Portafolio",
     template: "%s | Wayra Chinkariy",
   },
-  description: "Portfólio profissional.",
+  description: "Conheça meus livros, projetos literários, palestras e trabalhos educacionais.",
+
+  openGraph: {
+    type: "website",
+    siteName: "Mi Portafolio",
+    title: "WAYRA CHINKARIY | Portafolio",
+    description:
+      "Livros, literatura, educação e palestras.",
+    images: [
+      {
+        url: "/media/og/default.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Portafolio de Wayra Chinkariy",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    images: ["/media/og/default.jpg"],
+  },
 };
 
 export default async function LocaleLayout({

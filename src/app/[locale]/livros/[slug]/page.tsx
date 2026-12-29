@@ -41,9 +41,35 @@ export async function generateMetadata({
   
   const book = books.find((b) => b.slug === slug);
 
+  const title = book?.title;
+
+  const description = book?.shortDescription;
+
   return {
-    title: book?.title ?? t("bookDetail"),
+    title: title ?? t("bookDetail"),
     description: book?.shortDescription ?? t("bookDetailDescription"),
+
+    openGraph: {
+      type: "book",
+      title: title ?? "",
+      description: description ?? "",
+      url: `https://allyson2.github.io/${locale}/livros/${slug}`,
+      images: [
+        {
+          url: book?.cover ?? "",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: title ?? "",
+      description: description ?? "",
+      images: [book?.cover ?? ""],
+    },
   };
 };
 
