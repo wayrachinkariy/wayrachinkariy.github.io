@@ -51,9 +51,9 @@ export async function generateMetadata({
 
     openGraph: {
       type: "book",
-      title: title ?? "",
+      title: title + " | WAYRA CHINKARIY",
       description: description ?? "",
-      url: `https://allyson2.github.io/${locale}/livros/${slug}`,
+      url: `https://wayrachinkariy.github.io/${locale}/livros/${slug}`,
       images: [
         {
           url: book?.cover ?? "",
@@ -66,7 +66,7 @@ export async function generateMetadata({
 
     twitter: {
       card: "summary_large_image",
-      title: title ?? "",
+      title: title + " | WAYRA CHINKARIY",
       description: description ?? "",
       images: [book?.cover ?? ""],
     },

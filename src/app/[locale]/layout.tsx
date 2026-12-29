@@ -30,7 +30,7 @@ export const metadata: Metadata = {
       "Livros, literatura, educação e palestras.",
     images: [
       {
-        url: "/media/og/default.jpg",
+        url: "/media/og/default.png",
         width: 1200,
         height: 630,
         alt: "Portafolio de Wayra Chinkariy",

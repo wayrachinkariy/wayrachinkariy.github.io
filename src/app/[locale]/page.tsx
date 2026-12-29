@@ -25,8 +25,31 @@ export async function generateMetadata({
   });
 
   return {
-    title: t("home"),
+    title: t("title"),
     description: t("description"),
+
+    openGraph: {
+      type: "website",
+      title: t("title"),
+
+      description: t("description"),
+      url: `https://wayrachinkariy.github.io/${locale}`,
+      images: [
+        {
+        url: "/media/og/default.png",
+        width: 1200,
+        height: 630,
+        alt: "Portafolio de Wayra Chinkariy",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+      images: ["/media/og/default.png"],
+    },
   };
 };
 
