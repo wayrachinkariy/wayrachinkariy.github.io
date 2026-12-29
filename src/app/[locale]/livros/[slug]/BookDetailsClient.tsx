@@ -5,7 +5,8 @@ import NextImage from "next/image";
 import {LocaleSwitcher} from "@/components/locale-switcher";
 import { mediaPath } from "@/lib/paths";
 import { useTranslations } from "next-intl";
-
+import {generateMailTo } from "@/lib/utils";
+ 
 interface Props {
   books: Book[];
   slug: string
@@ -20,6 +21,51 @@ export default function BooksClient({ books, slug }: Props) {
   if (!book) {
     notFound();
   }
+
+  const bookInfo: string[][] = [
+      [t("booksPage.age"), book.age],
+      [t("booksPage.RecommendedAge"), book.RecommendedAge],
+      [t("booksPage.genre"), book.genre],
+      [t("booksPage.pages"), book.pages? String(book.pages) : "-"],
+      [t("booksPage.category"), book.category],
+      [t("booksPage.language"), book.language]
+  ];
+
+  const links: {
+      label: string;
+      url: string
+  }[] = book.links.map((x) => {
+    return x.sendMail? {
+      label: x.label,
+      url: generateMailTo({
+        to: t("contact.email"), 
+        toName: t("contact.emailName"), 
+        subject: t(`emails.${x.sendMail}.subject`).replace('%bookTitle%', book.title), 
+        body: t(`emails.${x.sendMail}.body`).replace('%bookTitle%', book.title)
+      })
+    } : {
+      label: x.label,
+      url: x.url ?? ""
+    }
+  });
+
+  if (book.isbn) {
+    bookInfo.push(
+      [t("booksPage.year"), String(book.year)],
+      [t("booksPage.publisher"), book.publisher ?? ""],
+      [t("booksPage.ISBN"), book.isbn]
+    )
+  } else {
+    bookInfo.push(
+      [t("booksPage.year"), String(book.year)],
+      [t("booksPage.status"), book.status]
+    );
+
+    if (!book.publisher)
+    links.push(
+      {label: t("booksPage.publishThisBook"), url: generateMailTo({to: t("contact.email"), toName: t("contact.emailName"), subject: t("emails.publish.subject"), body: t("emails.publish.body").replace('%bookTitle%', book.title)})}
+    );
+};
 
   return (
   <main>
@@ -37,9 +83,12 @@ export default function BooksClient({ books, slug }: Props) {
 
     <section className="container py-12">
       <Link href="/livros" className="text-emerald-800 text-sm">← {t("booksPage.goBack")}</Link>
-      <div className="grid md:grid-cols-[.7fr_1.3fr] gap-12 mt-12">
-        <div className="rounded-2xl bg-[#e8eee7] aspect-[3/4] 
-                        relative flex items-center justify-center overflow-hidden">
+      <div className="grid md:grid-cols-[.7fr_1.3fr] gap-12 mt-12 items-start">
+
+        {/* CAPA */}
+        <div className="rounded-2xl bg-[#e8eee7] h-[560px] max-h-[80vh]
+                        relative flex items-center justify-center
+                        overflow-hidden p-10">
 
           {book.cover ? (
             <>
@@ -48,47 +97,41 @@ export default function BooksClient({ books, slug }: Props) {
                 src={mediaPath(book.cover)}
                 alt=""
                 fill
-                className="object-cover scale-125 blur-2xl opacity-70"
+                className="object-cover scale-125 blur-2xl opacity-40"
                 unoptimized
               />
 
               <div className="absolute inset-0 bg-[#e8eee7]/50" />
 
-              {/* Capa */}
-              <div className="relative w-2/3 h-4/5 shadow-2xl">
+              {/* Capa: mantém proporção original */}
+              <div className="relative z-10 w-full h-full flex items-center justify-center">
                 <NextImage
                   src={mediaPath(book.cover)}
                   alt={`Capa do livro ${book.title}`}
-                  fill
-                  sizes="(max-width: 768px) 66vw, 33vw"
-                  className="object-cover"
+                  width={600}
+                  height={900}
+                  sizes="(max-width: 768px) 80vw, 40vw"
+                  className="max-w-full max-h-full w-auto h-auto object-contain shadow-2xl"
                   unoptimized
                 />
               </div>
             </>
           ) : (
-            /* Capa alternativa sem imagem */
-            <div className="relative z-10 w-2/3 h-4/5 bg-[#174d3b] text-white shadow-2xl p-6 flex flex-col justify-between text-center">
-              <span>✳</span>
-              <strong className="text-3xl">{book.title}</strong>
-              <span>{book.author}</span>
-            </div>
+              <div className="aspect-[3/4] h-4/5 bg-[#174d3b] text-white p-4 flex flex-col justify-between text-center shadow-xl">
+                <span>✳</span>
+                <b className="text-3xl">{book.title}</b>
+                <small>{book.author}</small>
+              </div>
           )}
 
         </div>
+
+        {/* INFORMAÇÕES */}
         <div>
-          <p className="eyebrow">{book.genre}</p>
+          <p className="eyebrow">{book.category}</p>
           <h1 className="display !text-5xl mt-3">{book.title}</h1>
           <p className="mt-6 text-lg text-stone-600 leading-8">{book.description}</p>
-          <div className="mt-8 grid grid-cols-2 gap-4">{[
-            [t("booksPage.age"), book.age],
-            [t("booksPage.RecommendedAge"), book.RecommendedAge],
-            [t("booksPage.year"), String(book.year)],
-            [t("booksPage.pages"), String(book.pages)],
-            [t("booksPage.language"), book.language],
-            [t("booksPage.publisher"), book.publisher],
-            // [t("booksPage.ISBN"), book.isbn]
-          ].map(
+          <div className="mt-8 grid grid-cols-2 gap-4">{bookInfo.filter((item) => item[1]).map(
             ([k,v])=>
             <div key={k} className="border-b border-stone-200 pb-3">
               <p className="text-xs text-stone-500">{k}</p>
@@ -113,7 +156,7 @@ export default function BooksClient({ books, slug }: Props) {
             </div>
             <h2 className="mt-9 text-xl font-bold">{t("booksPage.links")}</h2>
             <div className="mt-3 flex flex-wrap gap-3">
-              {book.buyLinks.map(l=><a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="rounded-full bg-[#174d3b] text-white px-5 py-3 text-sm">{l.label} ↗</a>)}
+              {links.map(l=><a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="rounded-full bg-[#174d3b] text-white px-5 py-3 text-sm">{l.label} ↗</a>)}
             </div>
           </div>
         </div>

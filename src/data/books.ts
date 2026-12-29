@@ -11,12 +11,14 @@ export type Book = {
     shortDescription:string;
     description:string;
     year:number;
-    pages:number;
+    pages?:number | null;
     language:string;
-    publisher:string;
-    isbn:string;
-    buyLinks:{
+    status:string;
+    publisher?:string;
+    isbn?:string;
+    links:{
         label:string;
-        url:string
+        url?:string;
+        sendMail?: string
     }[]
 };

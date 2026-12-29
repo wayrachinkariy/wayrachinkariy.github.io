@@ -8,12 +8,31 @@ import { setRequestLocale } from "next-intl/server";
 import NextImage from "next/image";
 import { mediaPath } from "@/lib/paths";
 import { Book } from "@/data/books";
+import type { Metadata } from "next";
+
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  const t = await getTranslations({
+    locale,
+    namespace: "Metadata",
+  });
+
+  return {
+    title: t("home"),
+    description: t("description"),
+  };
+};
 
 export default async function HomePage({
   params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+}: Props) {
   const { locale } = await params;
 
   setRequestLocale(locale);
@@ -28,7 +47,7 @@ export default async function HomePage({
       <nav className="hidden lg:flex items-center gap-7 sans text-[11px] uppercase tracking-[.12em] text-stone-600">
         <a href="#sobre">{t("nav.about")}</a><a href="#livros">{t("nav.books")}</a><a href="#palestras">{t("nav.talks")}</a><a href="#projetos">{t("nav.projects")}</a>
       </nav>
-      <div className="flex items-center gap-4"><LocaleSwitcher /><a href="mailto:wayrachinkariy@gmail.com" className="sans text-[11px] uppercase tracking-[.12em] border-b border-[#244b38] pb-1">{t("nav.contact")} ↗</a></div>
+      <div className="flex items-center gap-4"><LocaleSwitcher /><a href={`mailto:${t("contact.email")}`} className="sans text-[11px] uppercase tracking-[.12em] border-b border-[#244b38] pb-1">{t("nav.contact")} ↗</a></div>
     </header>
 
     <section className="container grid lg:grid-cols-[1.12fr_.88fr] gap-12 items-center py-20 md:py-28">
@@ -87,7 +106,7 @@ export default async function HomePage({
         {books.filter((book) => book.genre == t("books.NovelsGenre")).slice(0,3).map((book,i)=>
           <Link key={book.slug} href={`/livros/${book.slug}`} className="group">
           <div className="aspect-[4/4.4] bg-[#e8e6dc] flex items-center justify-center p-8 relative overflow-hidden">
-            <span className="absolute top-5 left-5 sans text-[10px] tracking-[.15em] text-stone-500">0{i+1} / PUBLICAÇÃO</span>
+            <span className="absolute top-5 left-5 sans text-[10px] tracking-[.15em] text-stone-500 uppercase">0{i+1} / {book.status}</span>
              {book.cover? (
               <div className="w-40 stext-[#f5f3ec] shadow-xl flex flex-col justify-between rotate-[-3deg] group-hover:rotate-0 transition duration-500">
                 {/* Fundo desfocado */}
@@ -139,7 +158,7 @@ export default async function HomePage({
         <Link href={{pathname: "/livros", query: {category: t("books.ChildrenCategory")}}} className="sans text-xs uppercase tracking-[.12em] text-[#244b38] border-b border-[#244b38] pb-2">{t("common.viewAll")} <ArrowRight className="inline" size={14}/></Link>
       </div>
 
-      <div className="mt-10 grid md:grid-cols-3 gap-5">{books.filter((book) => book.category == t("books.ChildrenCategory")).slice(0,3).map((book,i)=><Link key={book.slug} href={`/livros/${book.slug}`} className="group"><div className="aspect-[4/4.4] bg-[#e8e6dc] flex items-center justify-center p-8 relative overflow-hidden"><span className="absolute top-5 left-5 sans text-[10px] tracking-[.15em] text-stone-500">0{i+1} / PUBLICAÇÃO</span><div className="w-40 h-56 bg-[#244b38] text-[#f5f3ec] shadow-xl p-5 flex flex-col justify-between rotate-[-3deg] group-hover:rotate-0 transition duration-500"><BookOpen size={18}/><span className="text-2xl leading-[.95]">{book.title}</span><span className="sans text-[9px] tracking-[.12em]">{book.author}</span></div></div><div className="pt-5 border-b border-[#dcded4] pb-5"><p className="eyebrow !text-[.6rem]">{book.category}</p><h3 className="mt-2 text-2xl">{book.title}</h3><p className="mt-2 sans text-xs leading-6 text-stone-500">{book.shortDescription}</p></div></Link>)}</div>
+      <div className="mt-10 grid md:grid-cols-3 gap-5">{books.filter((book) => book.category == t("books.ChildrenCategory")).slice(0,3).map((book,i)=><Link key={book.slug} href={`/livros/${book.slug}`} className="group"><div className="aspect-[4/4.4] bg-[#e8e6dc] flex items-center justify-center p-8 relative overflow-hidden"><span className="absolute top-5 left-5 sans text-[10px] tracking-[.15em] text-stone-500 uppercase">0{i+1} / {book.status}</span><div className="w-40 h-56 bg-[#244b38] text-[#f5f3ec] shadow-xl p-5 flex flex-col justify-between rotate-[-3deg] group-hover:rotate-0 transition duration-500"><BookOpen size={18}/><span className="text-2xl leading-[.95]">{book.title}</span><span className="sans text-[9px] tracking-[.12em]">{book.author}</span></div></div><div className="pt-5 border-b border-[#dcded4] pb-5"><p className="eyebrow !text-[.6rem]">{book.category}</p><h3 className="mt-2 text-2xl">{book.title}</h3><p className="mt-2 sans text-xs leading-6 text-stone-500">{book.shortDescription}</p></div></Link>)}</div>
     </section>
 
     <section id="palestras" className="bg-[#244b38] text-[#f5f3ec] py-20 md:py-24"><div className="container"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow !text-[#d5a58e]">{t("talks.eyebrow")}</p><h2 className="section-title mt-4">{t("talks.title")}</h2><p className="mt-4 sans text-sm text-white/65">{t("talks.subtitle")}</p></div><Link href="/palestras" className="sans text-xs uppercase tracking-[.12em] text-[#e5c0ad] border-b border-[#e5c0ad] pb-2">{t("common.viewAll")} <ArrowRight className="inline" size={14}/></Link></div>
@@ -177,6 +196,6 @@ export default async function HomePage({
 
     {/* <section id="dados" className="bg-[#eae8dd] py-20"><div className="container grid md:grid-cols-[.8fr_1.2fr] gap-12"><div><p className="eyebrow">{t("data.eyebrow")}</p><h2 className="section-title mt-4">{t("data.title")}</h2><p className="mt-5 sans text-sm leading-7 text-stone-600">{t("data.body")}</p></div><div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-[#d4d8ce] border border-[#d4d8ce]">{skills.map(skill=><div key={skill} className="bg-[#f5f3ec] p-5"><Database size={16} className="mb-7 text-[#244b38]"/><span className="sans text-sm font-semibold">{skill}</span></div>)}</div></div></section> */}
 
-    <footer id="contato" className="bg-[#172d23] text-[#f5f3ec] py-16"><div className="container flex flex-col md:flex-row justify-between gap-8"><div><p className="eyebrow !text-[#d5a58e]">{t("contact.eyebrow")}</p><h2 className="mt-4 text-4xl md:text-6xl leading-[.95] tracking-[-.05em]">{t("contact.title")}</h2><p className="mt-5 sans text-sm text-white/60">{t("contact.body")}</p></div><a href="mailto:wayrachinkariy@gmail.com" className="self-start border border-white/35 px-6 py-3 sans text-xs uppercase tracking-[.12em] hover:bg-white hover:text-[#172d23] transition"><Mail className="inline mr-2" size={15}/>{t("contact.cta")} ↗</a></div><div className="container mt-16 border-t border-white/20 pt-6 flex justify-between sans text-[10px] uppercase tracking-[.12em] text-white/45"><span>WAYRA CHINKARIY</span><span>© {new Date().getFullYear()} · {t("footer.rights")}</span></div></footer>
+    <footer id="contato" className="bg-[#172d23] text-[#f5f3ec] py-16"><div className="container flex flex-col md:flex-row justify-between gap-8"><div><p className="eyebrow !text-[#d5a58e]">{t("contact.eyebrow")}</p><h2 className="mt-4 text-4xl md:text-6xl leading-[.95] tracking-[-.05em]">{t("contact.title")}</h2><p className="mt-5 sans text-sm text-white/60">{t("contact.body")}</p></div><a href={`mailto:${t("contact.email")}`} className="self-start border border-white/35 px-6 py-3 sans text-xs uppercase tracking-[.12em] hover:bg-white hover:text-[#172d23] transition"><Mail className="inline mr-2" size={15}/>{t("contact.cta")} ↗</a></div><div className="container mt-16 border-t border-white/20 pt-6 flex justify-between sans text-[10px] uppercase tracking-[.12em] text-white/45"><span>WAYRA CHINKARIY</span><span>© {new Date().getFullYear()} · {t("footer.rights")}</span></div></footer>
   </main>;
 }

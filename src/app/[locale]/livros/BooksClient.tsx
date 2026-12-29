@@ -260,7 +260,7 @@ export default function BooksClient({ books }: Props) {
           {filtered.map((b) => (
             <article key={b.slug} className="card">
               <Link href={`/livros/${b.slug}`}>
-                <div className="relative h-80 bg-[#e8eee7] flex items-center justify-center overflow-hidden">
+                <div className="relative h-80 bg-[#e8eee7] flex items-center justify-center overflow-visible z-10">
                   <div className="relative h-full w-full flex items-center justify-center">
                     {b.cover ? (
                       <>
@@ -286,7 +286,7 @@ export default function BooksClient({ books }: Props) {
                         </div>
                       </>
                     ) : (
-                      <div className="aspect-[3/4] h-4/5 bg-[#174d3b] text-white p-4 flex flex-col justify-between shadow-xl">
+                      <div className="aspect-[1414/2000] h-4/5 bg-[#174d3b] text-white p-4 flex flex-col justify-between text-center shadow-2xl">
                         <span>✳</span>
                         <b className="text-xl">{b.title}</b>
                         <small>{b.author}</small>
@@ -296,9 +296,9 @@ export default function BooksClient({ books }: Props) {
                 </div>
               </Link>
 
-              <div className="p-5">
+              <div className="relative p-5 pt-7">
                 <p className="text-xs text-emerald-800">
-                  {b.category} · {b.age}
+                  {b.category} · {b.age} · {b.status}
                 </p>
 
                 <Link href={`/livros/${b.slug}`}>

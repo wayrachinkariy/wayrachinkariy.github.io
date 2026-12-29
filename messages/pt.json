@@ -1,4 +1,14 @@
 {
+  "Metadata": {
+    "home": "Início",
+    "description": "Portfólio pessoal.",
+    "books": "Livros",
+    "booksDescription": "Conheça meus livros escritos.",
+    "bookDetail:": "Livro",
+    "bookDetailDescription:": "Conheça meu livro.",
+    "talks": "Palestras",
+    "talksDescription": "Conheça minhas palestras."
+  },
   "nav": {
     "subtitle": "Deus seja louvado!",
     "about": "Sobre",
@@ -48,10 +58,12 @@
     "year": "Ano",
     "pages": "Páginas",
     "language": "Idioma",
+    "status": "Status",
     "publisher": "Editora",
     "ISBN": "ISBN",
     "links": "Links",
     "goToRead": "Ler",
+    "publishThisBook": "Publique este livro",
     "itemLabel": "obra(s)",
     "goBack": "Todos os livros",
     "notFind": "Nenhuma obra encontrada com esses filtros."
@@ -89,7 +101,9 @@
     "eyebrow": "Vamos conversar?",
     "title": "Uma boa ideia começa com uma conversa.",
     "body": "Para convites, parcerias, eventos e oportunidades profissionais.",
-    "cta": "Entre em contato"
+    "cta": "Entre em contato",
+    "emailName": "Wayra Chinkariy",
+    "email": "wayrachinkariy@gmail.com"
   },
   "common": {
     "viewAll": "Ver todos",
@@ -104,25 +118,40 @@
     "title": "Projetos e oficinas",
     "subtitle": "Estudos de caso, arquitetura e soluções em tecnologia."
   },
+  "emails": {
+    "publish": {
+      "subject": "Temos interesse em publicar seu livro",
+      "body": "Olá,\n\nQueremos publicar seu livro '%bookTitle%' pela nossa editora."
+    },
+    "preSale": {
+      "subject": "Pré-venda de '%bookTitle%'",
+      "body": "Olá,\n\nGostaria de mais informações sobre a pré-venda do livro '%bookTitle%'."
+    },
+    "knowMoreBook": {
+      "subject": "Mais detalhes sobre a obra '%bookTitle%'",
+      "body": "Olá,\n\nGostaria de conhecer mais sobre o seu livro '%bookTitle%'."
+    }
+  },
   "bookDetails": [
     {
-        "slug":"dejo-las-99-y-tambien-a-mi",
+        "slug":"dejo-a-las-99-y-tambien-a-mi",
         "title":"Deixou as 99 e a mim também",
         "author":"Wayra Chinkariy",
         "genre":"Romance",
         "category":"Ficção Cristã",
-        "cover":"",
+        "cover":"/media/books/deixou-as-99-e-a-mim-tambem/01.png",
         "age":"Adulto",
         "RecommendedAge":"18+",
-        "themes":["Deus", "propósito divino", "fé", "esperança", "ateísmo", "abandono", "drama"],
+        "themes":["Deus", "propósito divino", "fé", "esperança", "ateísmo", "abandono", "drama", "mistério"],
         "shortDescription":"Uma narrativa de fé, escolhas e transformação.",
         "description":"En proceso de escrita.",
-        "year":2026,
-        "pages":240,
+        "year":2027,
+        "pages":256,
         "language":"Português",
-        "publisher":"Independente",
+        "status":"Aguardando publicação",
+        "publisher":"Editora Vida",
         "isbn":"",
-        "buyLinks":[{"label":"Pré-venda","url":""}]
+        "links":[{"label":"Pré-venda","sendMail": "preSale"}]
     },
     {
         "slug":"una-desconocida-conocida",
@@ -137,11 +166,12 @@
         "shortDescription":"Uma narrativa sobre fé e plano de Deus.",
         "description":"Alva é uma jovem que inicia uma viagem tão sonhada em família, entretando, por infortúnios da vida, termina no seio de uma família estrangeira que lhe oculta uma grande verdade.",
         "year":2026,
-        "pages":32,
+        "pages":null,
         "language":"Português",
-        "publisher":"Wattpad",
-        "isbn":"",
-        "buyLinks":[{"label":"Ler","url":"https://www.wattpad.com/story/416375305"}]
+        "status":"Publicado no Wattpad",
+        "publisher":"",
+        "isbn":"teste",
+        "links":[{"label":"Ler","url":"https://www.wattpad.com/story/416375305"}]
     },
     {
         "slug":"sociedades-rotas",
@@ -156,11 +186,12 @@
         "shortDescription":"Uma história sobre infâncias, vínculos e as marcas que permanecem.",
         "description":"Uma série de acontecimentos leva as famílias de quatro crianças, que vivem realidades diferentes, a enfrentar um mundo que, inesperadamente, vai sendo corroído desde os seus alicerces.",
         "year":2026,
-        "pages":120,
+        "pages":null,
         "language":"Português",
-        "publisher":"Wattpad",
+        "status":"Publicado no Wattpad",
+        "publisher":"",
         "isbn":"",
-        "buyLinks":[{"label":"Ler","url":"https://www.wattpad.com/story/416468872"}]
+        "links":[{"label":"Ler","url":"https://www.wattpad.com/story/416468872"}]
     },
     {
         "slug":"el-peso-de-la-consciencia",
@@ -177,9 +208,10 @@
         "year":2026,
         "pages":28,
         "language":"Português",
-        "publisher":"Independente",
+        "status":"Inédito",
+        "publisher":"",
         "isbn":"",
-        "buyLinks":[{"label":"Comprar","url":"#"}]
+        "links":[{"label":"Conhecer mais","url":"","sendMail": "knowMoreBook"}]
     },
     {
         "slug":"un-piojo-me-conto",
@@ -196,9 +228,10 @@
         "year":2026,
         "pages":28,
         "language":"Português",
-        "publisher":"Independente",
+        "status":"Inédito",
+        "publisher":"",
         "isbn":"",
-        "buyLinks":[{"label":"Comprar","url":"#"}]
+        "links":[{"label":"Conhecer mais","sendMail": "knowMoreBook"}]
     },
     {
         "slug":"el-manzano",
@@ -215,9 +248,10 @@
         "year":2026,
         "pages":28,
         "language":"Português",
-        "publisher":"Independente",
+        "status":"Inédito",
+        "publisher":"",
         "isbn":"",
-        "buyLinks":[{"label":"Comprar","url":"#"}]
+        "links":[{"label":"Conhecer mais","sendMail": "knowMoreBook"}]
     }
   ],
   "projectDetails": [

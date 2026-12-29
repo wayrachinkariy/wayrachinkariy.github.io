@@ -1,4 +1,12 @@
 {
+  "Metadata": {
+    "home": "Home",
+    "description": "Personal portfolio.",
+    "books": "Books",
+    "booksDescription": "Discover all my books.",
+    "talks": "Talks",
+    "talksDescription": "Discover all my talks."
+  },
   "nav": {
     "subtitle": "God be praised!",
     "about": "About",
@@ -49,10 +57,12 @@
     "year": "Year",
     "pages": "Pages",
     "language": "Language",
+    "status": "Status",
     "publisher": "Publisher",
     "ISBN": "ISBN",
     "links": "Links",
     "goToRead": "Read",
+    "publishThisBook": "Publish this book",
     "itemLabel": "book(s)",
     "goBack": "All books",
     "notFind": "No book found with these filters."
@@ -83,7 +93,9 @@
     "eyebrow": "Let's talk",
     "title": "A good idea starts with a conversation.",
     "body": "For speaking invitations, partnerships, events, and professional opportunities.",
-    "cta": "Get in touch"
+    "cta": "Get in touch",
+    "emailName": "Wayra Chinkariy",
+    "email": "wayrachinkariy@gmail.com"
   },
   "common": {
     "viewAll": "View all",
@@ -98,25 +110,40 @@
     "title": "Data projects",
     "subtitle": "Case studies, architecture, and technology solutions."
   },
+  "emails": {
+    "publish": {
+      "subject": "We want to publish your book",
+      "body": "Hello,\n\nWe would like to publish your book '%bookTitle%' through our publishing house."
+    },
+    "preSale": {
+      "subject": "Pre-sale of '%bookTitle%'",
+      "body": "Hello,\n\nI would like more information about the pre-sale of the book '%bookTitle%'."
+    },
+    "knowMoreBook": {
+      "subject": "More details about the book '%bookTitle%'", 
+      "body": "Hello,\n\nI would like to know more about your book '%bookTitle%'."
+    }
+  },
   "bookDetails": [
     {
-        "slug":"dejo-las-99-y-tambien-a-mi",
+        "slug":"dejo-a-las-99-y-tambien-a-mi",
         "title":"Dejó las 99 y también a mí",
         "author":"Wayra Chinkariy",
         "genre":"Novel",
         "category":"Christian Fiction",
-        "cover":"",
+        "cover":"/media/books/dejo-las-99-y-tambien-a-mi/01.png",
         "age":"Adult",
         "RecommendedAge":"18+",
-        "themes":["God", "divine purpose", "faith", "hope", "atheism", "drama"],
+        "themes":["God", "divine purpose", "faith", "hope", "atheism", "drama", "mistery"],
         "shortDescription":"Uma narrativa de fé, escolhas e transformação.",
         "description":"En proceso de escrita.",
-        "year":2026,
-        "pages":240,
+        "year":2027,
+        "pages":256,
         "language":"Portuguese",
-        "publisher":"Independente",
+        "status":"Waiting for publishing",
+        "publisher":"Vida",
         "isbn":"",
-        "buyLinks":[{"label":"Comprar","url":"#"}]
+        "links":[{"label":"Pre-sale","sendMail": "PreSale"}]
     },
     {
         "slug":"una-desconocida-conocida",
@@ -131,11 +158,15 @@
         "shortDescription":"Uma narrativa sobre fé e plano de Deus.",
         "description":"Alva es una joven que emprende un viaje familiar anhelado, pero por infortunios de la vida termina en el seno de una familia extranjera que le oculta una gran verdad.",
         "year":2026,
-        "pages":32,
+        "pages":null,
         "language":"Spanish / Portuguese",
-        "publisher":"Wattpad",
+        "status":"Published on Wattpad",
+        "publisher":"",
         "isbn":"",
-        "buyLinks":[{"label":"Comprar","url":"#"}]
+        "links":[
+          {"label":"Read in Spanish","url":"https://www.wattpad.com/story/416355197"},
+          {"label":"Read in Portuguese","url":"https://www.wattpad.com/story/416375305"}
+        ]
     },
     {
         "slug":"sociedades-rotas",
@@ -150,11 +181,15 @@
         "shortDescription":"Uma história sobre infâncias, vínculos e as marcas que permanecem.",
         "description":"Una serie de sucesos llevan a las familias de 4 niños que viven realidades diferentes a que terminen enfrentándose a un mundo que inesperadamente se va carcomiendo desde sus cimientos.",
         "year":2026,
-        "pages":120,
+        "pages":null,
         "language":"Spanish / Portuguese",
-        "publisher":"Wattpad",
+        "status":"Published on Wattpad",
+        "publisher":"",
         "isbn":"",
-        "buyLinks":[{"label":"Comprar","url":"#"}]
+        "links":[
+          {"label":"Read in Spanish","url":"https://www.wattpad.com/story/416355961"},
+          {"label":"Read in Portuguese","url":"https://www.wattpad.com/story/416468872"}
+        ]
     },
     {
         "slug":"el-peso-de-la-consciencia",
@@ -171,9 +206,10 @@
         "year":2026,
         "pages":28,
         "language":"Spanish / Portuguese",
-        "publisher":"Independente",
+        "status":"Unpublished",
+        "publisher":"",
         "isbn":"",
-        "buyLinks":[{"label":"Comprar","url":"#"}]
+        "links":[{"label":"Know more","sendMail": "knowMoreBook"}]
     }
   ],
   "projectDetails": [
